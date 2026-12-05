@@ -84,6 +84,8 @@ export interface SearchResult {
     /** Raw vector-stage cosine similarity (0..1), present when the chunk
      *  passed the vector stage. Absent for keyword-only / graph-walk hits. */
     vectorSimilarity?: number;
+    /** Set when the result was expanded to its whole memory: the piece that matched. */
+    matchedPiece?: string;
 }
 export interface SmartMemoryConfig {
     /** Root data directory (default: ~/.claude/engram) */

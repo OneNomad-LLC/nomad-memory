@@ -50,22 +50,21 @@ The older `PRZM_MEMORY_*` names are deprecated but still read. Every other setti
 
 ## Benchmarks
 
-Retrieval is measured with no model in the loop. On LongMemEval S, every session a question needs is in the top 10 for 94.9% of questions, and at least one is in the top 5 for 96.8% (MemPalace reports 96.6% on that measure). Longer histories are harder: 79.2% on a sample of LongMemEval M, measured before BM25 keyword search went in, and 22.9% on BEAM's 100K-token chats.
+Retrieval is measured with no model in the loop. On LongMemEval S, every session a question needs is in the top 10 for 97.2% of questions, and at least one is in the top 5 for 99.2% (MemPalace reports 96.6% on that measure). Longer histories are harder: 78.3% on a sample of LongMemEval M, and 22.9% on BEAM's 100K-token chats.
 
-For answer accuracy we ran 70 LongMemEval S questions, ten of each type. Claude Sonnet read the top 10 sessions Nomad Memory retrieved, and gpt-4o, the judge the benchmark specifies, marked 68 of the answers correct. A stricter Claude judge passed 65 of the same answers.
-
-Other systems publish their own scores for the full 500 questions:
+For answer accuracy we ran all 500 LongMemEval S questions. gpt-5-mini read the 10 sessions Nomad Memory retrieved, and gpt-4o, the judge the benchmark specifies, marked 455 of the answers correct.
 
 | System | LongMemEval S | Model answering |
 |---|---|---|
-| Nomad Memory (70-question sample) | 97.1% | Claude Sonnet |
 | Mastra | 94.9% | gpt-5-mini |
+| Hindsight | 94.6% | a Gemini model, which also judges |
 | Mem0 | 94.4% | not named |
-| Hindsight | 91.4% | Gemini 3 Pro |
+| **Nomad Memory** | **91.0%** | gpt-5-mini |
 | Supermemory | 85.2% | Gemini 3 Pro |
+| Mastra | 84.2% | gpt-4o |
 | Zep | 71.2% | gpt-4o |
 
-This isn't like for like yet. Ours is a sample, and Sonnet read about 30,000 tokens a question where Mem0 reports under 7,000. The model answering also matters as much as the memory: Mastra scores 84.2% with gpt-4o and 94.9% with gpt-5-mini. Sources, methods and what we haven't run are in [BENCHMARKS.md](BENCHMARKS.md#how-this-compares).
+Mastra's top row is the closest match to ours: the same answering model, the same judge and about the same 30,000 tokens of context. Counted the same way, it is 468 of 500 against our 455. The three systems above us have an LLM rewrite or extract from every conversation as it is stored; this run stored the raw sessions with a local embedding model and no LLM. Per-type scores, sources and what we haven't run are in [BENCHMARKS.md](BENCHMARKS.md#how-this-compares).
 
 ## Privacy
 

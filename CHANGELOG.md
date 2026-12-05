@@ -11,6 +11,15 @@ Lessons from a production deployment of a memory system that started from this r
 The plan, with what was left out and why, is `docs/plans/production-memory-lessons.md`.
 
 ### Added
+- **Answer accuracy on all of LongMemEval S.** 455 of 500 (91.0%) with gpt-5-mini answering
+  and gpt-4o judging, from the top 10 sessions and no LLM at storage time. `bench:qa` can
+  answer through OpenRouter (`--provider openrouter`), run chosen questions (`--ids`), pass a
+  reasoning effort, and keeps each answer and the billed tokens in the result file. The
+  README and `BENCHMARKS.md` set it beside what other systems publish; all retrieval
+  benchmarks were re-run the same day.
+- **`memory-search` can return the whole memory.** A long memory is stored as pieces and
+  search returns the piece that matched. With `wholeMemory: true` it returns the memory the
+  piece came from, with the piece as `matchedPiece`.
 - **Answer accuracy, graded by the benchmark's own judge.** `bench:qa` can grade with gpt-4o
   through OpenRouter (`--grader-provider openrouter`), have a second judge grade the same
   answers (`--extra-grader`), and take an even sample across question types (`--per-type`).
@@ -57,6 +66,12 @@ The plan, with what was left out and why, is `docs/plans/production-memory-lesso
   99.2% recall_any and 84.0% / 93.6% recall_all on S at session level.
 
 ### Changed
+- **A relative date in a query points at a day.** "10 days ago", "four weeks ago" and "last
+  Tuesday" resolve to a day with a few days of slack; weeks and months used to widen to the
+  whole calendar month. A memory from that day gets a small boost, and no longer gets one for
+  containing the phrase itself ("last month" in a memory is about the month before it was
+  written). LongMemEval S stored as pieces, every needed session in the top 10: 96.8% to
+  97.2%.
 
 - **Keyword search is BM25.** The keyword stage only checked whether each query term appeared
   in a memory, so its ranking was mostly ties. It now scores with BM25 (term frequency, length
@@ -90,6 +105,8 @@ The plan, with what was left out and why, is `docs/plans/production-memory-lesso
   its scores no longer tell anyone how well memory works.
 
 ### Fixed
+- **A memory with no date in its text was dated 1970 for time windows.** An unset temporal
+  anchor is stored as 0 and was read back as 0, in both storage backends.
 
 - **A filtered search stays inside its filter.** `memory-search` with a `domain`, `topic` or
   `tag` could return memories outside it: the graph walk followed links to other memories

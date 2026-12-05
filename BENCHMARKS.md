@@ -8,6 +8,7 @@ next to what other memory systems publish.
 
 - [What we measure, and what we don't](#what-we-measure-and-what-we-dont)
 - [Datasets](#datasets)
+- [Results](#results)
 - [Running](#running)
 - [LongMemEval](#longmemeval)
 - [BEAM](#beam)
@@ -29,7 +30,7 @@ run-to-run effects noted below. This is what nomad-memory itself does.
 
 QA accuracy asks whether a model, reading what was retrieved, answered correctly, as judged
 by a second model. It depends on the answering model, the judge and the grading prompt as
-much as on memory. We have run it once, on a 70-question sample of LongMemEval S; see
+much as on memory. We have run it on all 500 LongMemEval S questions; see
 [QA accuracy](#qa-accuracy).
 
 Retrieval recall is not QA accuracy, and we don't report one as the other.
@@ -45,6 +46,44 @@ into `benchmarks/data/` (git-ignored). With no arguments it fetches `lme`, `beam
 | LongMemEval S and M, cleaned (Sep 2025) | [xiaowu0162/longmemeval-cleaned](https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned) | MIT |
 | BEAM 100K, 500K, 1M | [mohammadtavakoli78/BEAM](https://github.com/mohammadtavakoli78/BEAM) | code MIT, data CC BY-SA 4.0 |
 | MemoryAgentBench | [ai-hyz/MemoryAgentBench](https://huggingface.co/datasets/ai-hyz/MemoryAgentBench) | MIT |
+
+## Results
+
+Measured on 2026-12-05 at commit `38fd5ba`. One machine, CPU embeddings, top 10, no reranker,
+no API key. "All in top 10" is recall_all@10: every evidence item the question needs was
+retrieved. "Any in top 10" is recall_any@10.
+
+| Benchmark | Questions | All in top 10 | Any in top 10 | Context read |
+|---|---|---|---|---|
+| LongMemEval S, stored as pieces | 470 | 97.2% | 99.6% | 970 tokens |
+| LongMemEval S, stored whole | 470 | 94.9% | 98.9% | 30,800 tokens |
+| LongMemEval M, stored whole (sample) | 120 | 78.3% | 87.5% | 31,800 tokens |
+| BEAM 100K, stored whole (3 runs) | 240 | 22.9% | 53.3% | 7,000 tokens |
+| BEAM 100K, stored as pieces (3 runs) | 240 | 19.6% | 49.2% | 830 tokens |
+| BEAM 500K, stored whole (10 chats) | 124 | 16.9% | 46.8% | 5,700 tokens |
+| BEAM 1M, stored whole (5 chats) | 61 | 19.7% | 52.5% | 7,700 tokens |
+
+"Stored as pieces" is `--ingest chunked`, the way the server stores a long memory; "stored
+whole" is one item per session or message. On LongMemEval S, at least one evidence session is
+in the top 5 for 99.2% of questions as pieces and 96.6% whole. By question type, pieces put
+every session in the top 10 for 100% of knowledge-update, assistant and preference
+questions, 98.4% of single-session-user, 95.9% of multi-session and 94.5% of
+temporal-reasoning.
+
+MemoryAgentBench has no evidence labels, so it is scored by whether a retrieved item contains
+the gold answer:
+
+| Split | Questions | Answer in top 5 | Answer in top 10 |
+|---|---|---|---|
+| Conflict_Resolution (FactConsolidation, 3 runs) | 800 | 54.8% | 59.6% |
+| Accurate_Retrieval (RULER QA) | 200 | 71.5% | 83.0% |
+
+Against the runs of 2026-11-20, before BM25 keyword search: LongMemEval S whole was 93.6%,
+BEAM 100K 19.7%, BEAM 1M 16.4%, and RULER QA 82.5% in the top 10. Two went the other way by
+one question each: LongMemEval M was 79.2% and BEAM 500K 17.7%.
+
+Not run: LongMemEval M and BEAM 500K and 1M stored as pieces, the rest of LongMemEval M
+(380 questions), and BEAM 10M.
 
 ## Running
 
@@ -66,9 +105,10 @@ Two more switches work on all three runners.
 
 `--ingest chunked` stores each item the way `memory-ingest` does: text over 500 characters
 becomes a parent plus pieces of up to 600 characters, each piece with its own vector. The
-default stores each item whole and embeds its first 2,000 characters, which is what the
-published numbers use. Chunked is closer to the product and returns far less context (about
-830 tokens a query on BEAM 100K, against 7,000).
+default stores each item whole and embeds its first 2,000 characters. Chunked is closer to
+the product and returns far less context (about 830 tokens a query on BEAM 100K, against
+7,000). It finds more on LongMemEval, whose sessions are long, and less on BEAM, whose items
+are single messages.
 
 `BENCH_EMBED_CACHE=<dir>` keeps embeddings on disk between runs. Embedding takes most of a
 run's time and doesn't change when only the search code does, so with the cache on, comparing
@@ -98,7 +138,13 @@ relevance, deduplicated ranking), and recall_any@5 and @10 (at least one evidenc
 we keep because this project published it before.
 
 Each question gets its own store holding only its haystack, and one query runs against it, so
-a LongMemEval run gives the same result every time.
+a LongMemEval run gives the same result every time. The question's own date is "now" for a
+relative date in it ("four weeks ago").
+
+Temporal questions label more sessions than the answer needs. "Who did I go with to the music
+event last Saturday?" lists five Saturdays of music events as evidence, and recall_all wants
+all five. The haystack also puts up to 27 sessions on one day, so a date alone can't pick a
+session out.
 
 ## BEAM
 
@@ -153,10 +199,14 @@ ANTHROPIC_API_KEY=... npm run bench:qa -- --benchmark lme-s --mode full-context 
 ANTHROPIC_API_KEY=... npm run bench:qa -- --benchmark beam --size 100K --mode memory --runs 3
 ANTHROPIC_API_KEY=... npm run bench:qa -- --benchmark mab-cr --mode full-context --runs 3
 npm run bench:qa -- --benchmark lme-s --per-type 10 --provider claude-cli   # a sample, on a Claude subscription
+OPENROUTER_API_KEY=... npm run bench:qa -- --benchmark lme-s --ingest chunked --provider openrouter \
+  --answer-model openai/gpt-5-mini --grader-provider openrouter --grader-model openai/gpt-4o-2024-08-06   # the published run
 npm run bench:qa -- --benchmark lme-s --dry-run      # build the prompts, call nothing
 ```
 
-In memory mode the answering model reads the top 10 items `search()` returned. Full-context
+In memory mode the answering model reads the top 10 items `search()` returned, each as its
+whole memory (what `memory-search` returns with `wholeMemory`), oldest first, each marked with
+its date. Full-context
 mode is the no-memory baseline: the model reads the whole history, and questions whose
 history exceeds 900K tokens are skipped.
 
@@ -171,6 +221,11 @@ Claude Code CLI signed in on this machine and need no key. Name models the CLI's
 refusal flag, input tokens are estimated, and every call counts against the subscription's
 usage limits.
 
+To answer with any model on OpenRouter, pass `--provider openrouter --answer-model <id>`.
+`--answer-effort` is sent only when given; without it a reasoning model runs at its default.
+The result file records the tokens OpenRouter billed. `--ids a,b,c` runs only those
+LongMemEval questions.
+
 To grade with the judge LongMemEval's own script uses, pass `--grader-provider openrouter
 --grader-model openai/gpt-4o-2024-08-06` with `OPENROUTER_API_KEY` set. The call uses the
 official settings: temperature 0 and ten tokens for a yes or a no. `--extra-grader
@@ -183,86 +238,136 @@ the dataset's rubric, where the official BEAM scoring grades each rubric item.
 MemoryAgentBench uses the default prompt. Every result file records the models, the efforts
 and the full prompts.
 
-### The run we have
+### The full run
 
-One run, on 2026-11-24, at commit `9226c51`. The result file is
-[`qa-longmemeval-s-memory-sample70-gpt4o-2026-11-24.json`](benchmarks/results/published/qa-longmemeval-s-memory-sample70-gpt4o-2026-11-24.json).
+2026-12-05, commit `a55b090`, all 500 LongMemEval S questions, one run. The result file, with
+every answer, is
+[`qa-longmemeval-s-memory-full500-gpt5mini-2026-12-05.json`](benchmarks/results/published/qa-longmemeval-s-memory-full500-gpt5mini-2026-12-05.json).
 
-It covers 70 LongMemEval S questions: the first ten of each of the six question types, plus
-the first ten abstention questions. Claude Sonnet (the CLI's `sonnet` alias) answered each
-one after reading the top 10 sessions nomad-memory retrieved, about 30,000 tokens a question.
+`openai/gpt-5-mini` answered through OpenRouter at its default reasoning effort, after reading
+the top 10 sessions nomad-memory retrieved: 27,700 tokens a question as billed. Sessions were
+stored as pieces (`--ingest chunked`) with no LLM at storage time. `gpt-4o-2024-08-06` judged.
+
+| Question type | Correct | Accuracy |
+|---|---|---|
+| single-session-assistant | 55 of 56 | 98.2% |
+| knowledge-update | 75 of 78 | 96.2% |
+| single-session-user | 66 of 70 | 94.3% |
+| temporal-reasoning | 120 of 133 | 90.2% |
+| single-session-preference | 27 of 30 | 90.0% |
+| multi-session | 112 of 133 | 84.2% |
+| All | 455 of 500 | 91.0% |
+
+The 30 abstention questions are counted inside their types, as the dataset labels them; 26 of
+the 30 were right. The unweighted average of the six types, which is how Mastra reports, is
+92.2%.
+
+Where the 45 misses came from:
+
+- 8 were missing an evidence session in the top 10. Retrieval had every evidence session for
+  456 of the 470 questions that label any.
+- 33 had every evidence session and the answer was still wrong. Most are counts and totals
+  over several sessions, where the reader counted an item from a look-alike session in the
+  haystack or split one event into two. Some gold answers are loose: the store in "Where did
+  I redeem a $5 coupon?" is never stated, only implied.
+- 4 were abstention questions the reader answered.
+
+The answering prompt asks for the facts with their dates, then the reasoning, then one line
+starting "Answer:". Factual questions are judged on that line alone, which is stricter than
+the official script; preference questions are judged on the whole response. The prompt was
+written against a 70-question sample of this benchmark before the full run, so those 70 are
+not unseen.
+
+The run cost $4.75: 13.8M input tokens and 0.5M output tokens for gpt-5-mini, 0.12M for the
+judge. It ran before the relative-date change in [Results](#results), which moved retrieval
+on this set from 96.8% to 97.2%.
+
+### The earlier sample
+
+2026-11-24, commit `9226c51`, 70 questions (the first ten of each type and ten abstention
+questions), with an earlier, shorter answering prompt
+([result file](benchmarks/results/published/qa-longmemeval-s-memory-sample70-gpt4o-2026-11-24.json)).
+Claude Sonnet answered from whole sessions, about 30,000 tokens a question.
 
 | Judge | Correct | Accuracy |
 |---|---|---|
 | `gpt-4o-2024-08-06`, the official judge | 68 of 70 | 97.1% |
 | Claude Sonnet, same answers | 65 of 70 | 92.9% |
 
-The two judges agreed on 67 of the 70. Each time they split, gpt-4o passed the answer and
-Sonnet failed it, so a gpt-4o-graded score runs a few points above what a stricter judge
-gives. Under gpt-4o the two misses were one preference question and one temporal-reasoning
-question; every other type scored 10 of 10.
+Each time the judges split, gpt-4o passed the answer and Sonnet failed it, so a gpt-4o-graded
+score runs a few points above what a stricter judge gives. With the same 70 questions and the
+same prompt, gpt-4o answering scored 71.4%: the model answering moves the score more than
+anything else.
 
-What this run doesn't show:
+What hasn't run:
 
-- With 70 questions the true figure is somewhere between about 90% and 99%. The full set is 500.
-- Ten questions of each type is not the benchmark's own mix, which has 133 temporal-reasoning
-  questions and 30 preference ones.
-- The full-context baseline hasn't run, so there is no measure yet of what memory adds over
-  handing Sonnet the whole history.
-- Sonnet read whole sessions. The product returns short pieces, and that path hasn't been run
-  for QA.
-- BEAM and MemoryAgentBench QA haven't run.
+- The full-context baseline, so there is no measure yet of what memory adds over handing the
+  model the whole history.
+- The full 500 with any other answering model, or a second run to put a spread on 91.0%.
+- QA from short pieces. The reader got whole sessions; `memory-search` returns the matched
+  piece unless asked for the whole memory.
+- BEAM and MemoryAgentBench QA.
 
 ## How this compares
 
-Checked on 2026-11-24. Other systems' numbers are the ones their authors publish.
+Checked on 2026-12-05. Other systems' numbers are the ones their authors publish.
 
 ### Retrieval
 
 Few systems publish retrieval recall on its own. MemPalace does: 96.6% recall_any@5 on
 LongMemEval S in its raw mode, over all 500 questions
 ([its benchmarks](https://github.com/MemPalace/mempalace/blob/develop/benchmarks/BENCHMARKS.md)).
-Nomad Memory scores 96.8% on the same measure over the 470 questions that have evidence. The
-question sets differ by the 30 abstention questions, so call it level.
+Nomad Memory scores 99.2% on the same measure with sessions stored as pieces and 96.6% with
+them stored whole, over the 470 questions that have evidence.
 
 The measure is forgiving. A [critique of MemPalace](https://arxiv.org/abs/2604.21284) reports
 getting its 96.6% from a default embedding model over verbatim text with nothing else. The
-stricter recall_all@10 is the number we lead with: 94.9% on S.
+stricter recall_all@10 is the number we lead with: 97.2% on S.
 
 ### Answer accuracy on LongMemEval S
 
-| System | Accuracy | Model answering | Questions | Source |
+| System | Accuracy | Model answering | Judge | Source |
 |---|---|---|---|---|
-| Nomad Memory | 97.1% | Claude Sonnet | 70 (sample) | [the run above](#the-run-we-have) |
-| Mastra, observational memory | 94.9% | gpt-5-mini | 500 | [Mastra](https://mastra.ai/research/observational-memory) |
-| Mem0, token-efficient algorithm | 94.4% | not named | 500 | [Mem0](https://mem0.ai/blog/mem0-the-token-efficient-memory-algorithm) |
-| Hindsight | 91.4% | Gemini 3 Pro | 500 | [Hindsight paper](https://arxiv.org/abs/2512.12818) |
-| Supermemory | 85.2% | Gemini 3 Pro | 500 | [a third-party review](https://dev.to/andrew-ooo/supermemory-review-1-ai-memory-engine-on-longmemeval-3k0e), citing Supermemory |
-| Mastra, observational memory | 84.2% | gpt-4o | 500 | [Mastra](https://mastra.ai/research/observational-memory) |
-| Supermemory | 81.6% | gpt-4o | 500 | [Hindsight paper](https://arxiv.org/abs/2512.12818), citing Supermemory |
-| Zep | 71.2% | gpt-4o | 500 | [Zep paper](https://blog.getzep.com/content/files/2025/01/ZEP__USING_KNOWLEDGE_GRAPHS_TO_POWER_LLM_AGENT_MEMORY_2025011700.pdf) |
+| Mastra, observational memory | 94.9% | gpt-5-mini | gpt-4o | [Mastra](https://mastra.ai/research/observational-memory) |
+| Hindsight v0.4.19 | 94.6% | a Gemini model | a Gemini model | [Hindsight](https://hindsight.ai/articles/longmemeval-explained) |
+| Mem0, token-efficient algorithm | 94.4% | not named | not named | [Mem0](https://mem0.ai/blog/mem0-the-token-efficient-memory-algorithm) |
+| Mastra, observational memory | 93.3% | Gemini 3 Pro | gpt-4o | [Mastra](https://mastra.ai/research/observational-memory) |
+| Hindsight | 91.4% | Gemini 3 Pro | GPT-OSS 120B | [Hindsight paper](https://arxiv.org/abs/2512.12818) |
+| **Nomad Memory** | **91.0%** | gpt-5-mini | gpt-4o | [the full run](#the-full-run) |
+| Supermemory | 85.2% | Gemini 3 Pro | not checked | [a third-party review](https://dev.to/andrew-ooo/supermemory-review-1-ai-memory-engine-on-longmemeval-3k0e), citing Supermemory |
+| Mastra, observational memory | 84.2% | gpt-4o | gpt-4o | [Mastra](https://mastra.ai/research/observational-memory) |
+| Supermemory | 81.6% | gpt-4o | gpt-4o | [Hindsight paper](https://arxiv.org/abs/2512.12818), citing Supermemory |
+| Zep | 71.2% | gpt-4o | gpt-4o | [Zep paper](https://blog.getzep.com/content/files/2025/01/ZEP__USING_KNOWLEDGE_GRAPHS_TO_POWER_LLM_AGENT_MEMORY_2025011700.pdf) |
+| Full history, no memory | 60.2% | gpt-4o | gpt-4o | [Zep paper](https://blog.getzep.com/content/files/2025/01/ZEP__USING_KNOWLEDGE_GRAPHS_TO_POWER_LLM_AGENT_MEMORY_2025011700.pdf) |
 
-Read the table as a rough guide. These numbers were not produced the same way.
+All rows are the full 500 questions. They were still not produced the same way.
 
-- The model answering moves the score as much as the memory does. Mastra's own system scores
-  84.2% with gpt-4o and 94.9% with gpt-5-mini. Ours used a current Claude Sonnet, which is
-  newer than gpt-4o.
-- Ours is a 70-question sample with an even mix of types. The others ran all 500.
-- Context size differs. Sonnet read about 30,000 tokens a question; Mem0 reports about 6,800.
+- Mastra's gpt-5-mini row is the closest to ours: the same answering model, the same judge,
+  and about 30,000 tokens of context a question against our 27,700. Its 94.9% is the
+  unweighted average of the six question types; its raw count is 468 of 500, 93.6%
+  ([an audit](https://arxiv.org/abs/2609.38021) says the same). Ours is 455 of 500, and 92.2%
+  by the six-type average. So the gap on equal terms is 13 questions.
+- The systems above us use an LLM when storing. Mastra has gemini-2.5-flash rewrite each
+  conversation into dated observations; Mem0 and Hindsight extract facts. Our run stored the
+  raw sessions with a local embedding model and keyword search, and no LLM. nomad-memory has
+  LLM extraction too; running it over the benchmark's 19,195 sessions hasn't been done.
+- The model answering moves the score as much as the memory does: Mastra's own system scores
+  84.2% with gpt-4o and 94.9% with gpt-5-mini.
+- Hindsight's 94.6% is answered and judged by Gemini models, not the gpt-4o judge, and the
+  page doesn't name the versions.
+- Mem0's page names neither the answering model nor the judge. It reports about 6,800 tokens
+  of context a question. Its row was last checked on 2026-11-24.
 - Vendors report their own numbers, and independent reruns come out lower.
   [One paper](https://arxiv.org/abs/2610.24671) measured Mem0 at 57.0% on LongMemEval S in
-  its own setup.
-- Scores are counted differently. [An audit](https://arxiv.org/abs/2609.38021) says Mastra's
-  94.9% is an average over question types, and that its raw count is 468 of 500 (93.6%).
-- Zep's paper is the only one here that reports its no-memory baseline in the same table:
-  60.2% for gpt-4o reading the full history.
+  its own setup. Ours is our own number too.
+- It is one run. We haven't measured the spread between runs.
 
 ### BEAM
 
 Published BEAM scores are answer accuracy. Mem0 reports 64.1% at 1M tokens and 48.6% at 10M
 ([Mem0](https://mem0.ai/blog/ai-memory-benchmarks-in-2026)). We have only retrieval on BEAM so
-far: every evidence message in the top 10 for 22.9% of questions at 100K, and at least one
-for 53.3%. A retrieval rate and an answer rate can't be set side by side, and we haven't run
+far: every evidence message in the top 10 for 22.9% of questions at 100K and 19.7% at 1M, and
+at least one for 53.3% and 52.5%. A retrieval rate and an answer rate can't be set side by side, and we haven't run
 BEAM QA.
 
 ## Reporting norms
@@ -288,10 +393,10 @@ publish are copied to `benchmarks/results/published/`. Each file holds `benchmar
 (per metric `{ mean, std }`, `readMs.p50` and friends, and the raw per-run summaries),
 `perCategory`, `perQuestion` (first run) and `notes`.
 
-The retrieval files under `published/` dated 2026-11-20 predate BM25 keyword search. The
-LongMemEval S and BEAM 100K recall figures quoted here and in the README were measured on
-2026-11-24 with the embedding cache on, which doesn't change recall. LongMemEval M,
-BEAM 500K and 1M, and MemoryAgentBench have not been re-run since.
+The files dated 2026-12-05 are the current ones and hold every number quoted here and in the
+README. They ran with the embedding cache on, which doesn't change recall but skips the
+embedding step, so their write latency means nothing. The retrieval files dated 2026-11-20
+predate BM25 keyword search and are kept for the comparison in [Results](#results).
 
 Files dated before 2026-11 report recall_any with abstention questions included, from an
 older version of the benchmark code. They are kept as history and not compared with current
