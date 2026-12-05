@@ -29,7 +29,7 @@ import { loadConfig } from '../src/config.js';
 import { claudeCliComplete } from '../src/claude-cli.js';
 import { estimateTokens } from '../src/utils.js';
 import { listBeamChats, loadBeamChat, loadMab, mabCorpus, type BeamSize } from './lib/datasets.js';
-import { arg, evaluateCorpus, hardware, type CorpusItem } from './lib/retrieval.js';
+import { arg, evaluateCorpus, hardware, INGEST, type CorpusItem } from './lib/retrieval.js';
 import { percentiles, writeBenchmarkResult } from './lib/results.js';
 
 const benchmark = arg('benchmark') ?? 'lme-s';
@@ -239,7 +239,12 @@ async function answer(t: Task): Promise<{ response: string; inputTokens: number;
   }
   if (provider === 'openrouter') {
     // Room for the working and, on reasoning models, the reasoning tokens that count against it.
-    const response = await openRouterComplete(answerModel, `History:\n\n${context}\n\n${ask}`, { system: ANSWER_SYSTEM, maxTokens: 6000 });
+    const response = await openRouterComplete(answerModel, `History:\n\n${context}\n\n${ask}`, {
+      system: ANSWER_SYSTEM,
+      // Only when asked for: without the flag the model runs at its provider default.
+      effort: arg('answer-effort') ? answerEffort : undefined,
+      maxTokens: answerEffort === 'high' ? 16000 : 6000,
+    });
     return { response: response.trim(), inputTokens: estimateTokens(context), ms: performance.now() - started, refused: false };
   }
   const msg = await client!.messages.create({
@@ -272,14 +277,22 @@ async function answer(t: Task): Promise<{ response: string; inputTokens: number;
  * await unsettled.
  */
 let openRouter: OpenAI | null = null;
-async function openRouterComplete(model: string, prompt: string, opts: { system?: string; maxTokens?: number } = {}): Promise<string> {
+/** Tokens OpenRouter billed, per model: the real figure, where input tokens elsewhere are estimated. */
+const openRouterUsage: Record<string, { calls: number; promptTokens: number; completionTokens: number }> = {};
+async function openRouterComplete(model: string, prompt: string, opts: { system?: string; maxTokens?: number; effort?: string } = {}): Promise<string> {
   openRouter ??= new OpenAI({ baseURL: 'https://openrouter.ai/api/v1', apiKey: process.env.OPENROUTER_API_KEY });
   const res = await openRouter.chat.completions.create({
     model,
     messages: [...(opts.system ? [{ role: 'system' as const, content: opts.system }] : []), { role: 'user' as const, content: prompt }],
     temperature: 0,
     max_tokens: opts.maxTokens ?? 10,
+    // OpenRouter's own field for a reasoning model's effort; the openai types don't know it.
+    ...(opts.effort ? { reasoning: { effort: opts.effort } } as object : {}),
   });
+  const used = (openRouterUsage[model] ??= { calls: 0, promptTokens: 0, completionTokens: 0 });
+  used.calls++;
+  used.promptTokens += res.usage?.prompt_tokens ?? 0;
+  used.completionTokens += res.usage?.completion_tokens ?? 0;
   return res.choices[0]?.message?.content ?? '';
 }
 
@@ -378,7 +391,8 @@ const path = writeBenchmarkResult({
   durationMs: Math.round(performance.now() - started),
   config: {
     mode, provider, answerModel, graderProvider, graderModel, extraGrader: extraGrader ? extraGrader[0] : null, answerEffort, graderEffort, runs, questionLimit: limit ?? null, perType: perType ?? null,
-    retrieval: mode === 'memory' ? { topK: 10, embeddingModel: getEmbeddingModelName() } : null,
+    questionIds: onlyIds?.length ?? null,
+    retrieval: mode === 'memory' ? { topK: 10, ingest: INGEST, embeddingModel: getEmbeddingModelName() } : null,
     prompts: { answerSystem: ANSWER_SYSTEM, grader: Object.fromEntries(Object.entries(GRADER).map(([k, f]) => [k, f.toString()])) },
     hardware: hardware(),
   },
@@ -391,6 +405,7 @@ const path = writeBenchmarkResult({
     } : {}),
     answerInputTokensPerQuestion: Math.round(all.reduce((s, g) => s + g.inputTokens, 0) / Math.max(1, all.length)),
     answerLatencyMs: percentiles(all.map(g => g.ms)),
+    ...(usesOpenRouter ? { openRouterUsage } : {}),
     // The first run's answers, so a wrong one can be traced to retrieval, the answer or the grade.
     answers: runResults[0].map(g => ({ id: g.id, type: g.type, correct: g.correct, evidenceRetrieved: g.evidenceRetrieved, gold: g.gold, response: g.response })),
   },

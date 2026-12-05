@@ -102,8 +102,10 @@ export async function* loadLongMemEval(variant: LmeVariant, opts: { perType?: nu
   }
 }
 
-/** The latest haystack date: "now" for relative dates in the question. */
+/** "Now" for relative dates in the question: the date it was asked, else the latest haystack date. */
 export function lmeReferenceDate(e: LmeEntry): number | undefined {
+  const asked = Date.parse(e.question_date ?? '');
+  if (Number.isFinite(asked)) return asked;
   const times = e.haystack_dates.map(d => Date.parse(d)).filter(Number.isFinite);
   return times.length > 0 ? Math.max(...times) : undefined;
 }

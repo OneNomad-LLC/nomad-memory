@@ -654,7 +654,8 @@ function rowToChunk(row: any): StoredChunk {
     recallOutcomes: JSON.parse(row.recall_outcomes ?? '[]'),
     stability: row.stability ?? 1.0,
     difficulty: row.difficulty ?? 0.3,
-    temporalAnchor: row.temporal_anchor ?? undefined,
+    // 0 is how an unset anchor is stored; read as 0 it would date the memory to 1970.
+    temporalAnchor: row.temporal_anchor || undefined,
     consolidationLevel: row.consolidation_level ?? 0,
     sourceChunkIds: row.source_chunk_ids ? JSON.parse(row.source_chunk_ids) : undefined,
     embeddingVersion: row.embedding_version ?? 1,
