@@ -40,12 +40,18 @@ const answerEffort = (arg('answer-effort') ?? 'medium') as 'low' | 'medium' | 'h
 const graderEffort = (arg('grader-effort') ?? 'low') as 'low' | 'medium' | 'high';
 const limit = arg('limit') ? Number(arg('limit')) : undefined;
 const perType = arg('per-type') ? Number(arg('per-type')) : undefined;
+/** Only these question ids (LongMemEval), comma-separated: for re-running the ones that failed. */
+const onlyIds = arg('ids')?.split(',');
 const runs = Number(arg('runs') ?? 1);
 const concurrency = Number(arg('concurrency') ?? 4);
 const dryRun = process.argv.includes('--dry-run');
-/** `api`: the Anthropic API (ANTHROPIC_API_KEY). `claude-cli`: the Claude Code CLI signed in here, on its subscription. */
+/**
+ * Who answers. `api`: the Anthropic API (ANTHROPIC_API_KEY). `claude-cli`: the Claude Code CLI
+ * signed in here, on its subscription. `openrouter`: any model on OpenRouter
+ * (OPENROUTER_API_KEY), e.g. --answer-model openai/gpt-4o-2024-08-06.
+ */
 type Provider = 'api' | 'claude-cli' | 'openrouter';
-const provider = (arg('provider') ?? 'api') as 'api' | 'claude-cli';
+const provider = (arg('provider') ?? 'api') as Provider;
 /**
  * Who grades. `openrouter` calls any model on OpenRouter (OPENROUTER_API_KEY), for the official
  * LongMemEval judge: --grader-provider openrouter --grader-model openai/gpt-4o-2024-08-06.
@@ -58,9 +64,32 @@ const FULL_CONTEXT_MAX_TOKENS = 900_000;
 
 // ── Prompts (disclosed in every result file) ─────────────────────────
 
+/**
+ * In the spirit of LongMemEval's own reading prompt with its step-by-step variant. The first
+ * version here said "answer briefly, say you don't know if the history lacks the answer", and
+ * gpt-4o then refused every preference question: a request for advice has no literal answer in
+ * the history, only the user's tastes to draw on.
+ */
 const ANSWER_SYSTEM =
-  'You answer a question about your past conversations with a user, using only the history provided. ' +
-  'If the history does not contain the answer, say that you don\'t know. Answer briefly.';
+  'You are an assistant with a memory of past conversations with a user. You are given the conversations your memory ' +
+  'retrieved, each with its date, and then a question from the user.\n' +
+  'Work step by step. First list the facts from the conversations that bear on the question, each with the date of ' +
+  'the conversation it comes from. Everything said in a conversation was said on that conversation\'s date, so resolve ' +
+  'relative dates ("yesterday", "last Thursday") against it. Then reason from the facts: when two conflict, the later ' +
+  'one is current; for counts, go through every conversation and count each distinct item once; for durations and ' +
+  '"how long ago" questions, do the arithmetic from the dates.\n' +
+  'The user\'s own statements are your evidence. An answer that follows from them is expected even when the user never ' +
+  'said it in one sentence.\n' +
+  'If the user asks for advice, a suggestion or a recommendation, give it directly and make it personal: use what the ' +
+  'conversations show about their preferences, situation and history, and work around any detail you lack instead of ' +
+  'asking for it.\n' +
+  'Say you don\'t know only when the conversations hold nothing that answers the question, and say what is missing. ' +
+  'If the question takes for granted something the conversations never mention (an event, an item, a place), say ' +
+  'that it was never mentioned; do not answer "zero" or answer about something similar instead.\n' +
+  'Finish with one line that starts "Answer:" and gives the answer.';
+
+/** What the judge sees: the final answer, not the working that led to it. */
+const finalAnswer = (response: string): string => response.split(/\bAnswer:/i).pop()!.trim() || response.trim();
 
 /** Adapted from the official LongMemEval grading prompts (MIT), one per question type. */
 const GRADER = {
@@ -90,6 +119,11 @@ interface Task {
   history: CorpusItem[];
   /** Filled in memory mode: the retrieved items, best first. */
   context?: string;
+  gold?: string;
+  /** Source ids that hold the answer, where the dataset labels them. */
+  evidence?: string[];
+  /** Filled in memory mode: how many of the evidence items were retrieved, as "2/3". */
+  evidenceRetrieved?: string;
   grade: (response: string) => string;
 }
 
@@ -106,7 +140,9 @@ async function buildTasks(): Promise<Task[]> {
     const { lmePath, streamJsonArray } = await import('./lib/datasets.js');
     const seen = new Map<string, number>();
     for await (const e of streamJsonArray<import('./lib/datasets.js').LmeEntry>(lmePath('s'))) {
-      if (perType) {
+      if (onlyIds) {
+        if (!onlyIds.includes(e.question_id)) continue;
+      } else if (perType) {
         const group = e.question_id.endsWith('_abs') ? 'abstention' : e.question_type;
         const n = seen.get(group) ?? 0;
         if (n >= perType) continue;
@@ -119,6 +155,7 @@ async function buildTasks(): Promise<Task[]> {
       const t = e.question_type;
       tasks.push({
         id: e.question_id, type: e.question_id.endsWith('_abs') ? 'abstention' : t, question: e.question, date: e.question_date, history: items,
+        gold, evidence: e.question_id.endsWith('_abs') ? undefined : e.answer_session_ids,
         grade: r => e.question_id.endsWith('_abs') ? GRADER.abstention(e.question, gold, r)
           : t === 'temporal-reasoning' ? GRADER.temporal(e.question, gold, r)
           : t === 'knowledge-update' ? GRADER.update(e.question, gold, r)
@@ -159,11 +196,24 @@ async function retrieve(tasks: Task[]): Promise<void> {
   const byHistory = new Map<CorpusItem[], Task[]>();
   for (const t of tasks) byHistory.set(t.history, [...(byHistory.get(t.history) ?? []), t]);
   for (const [history, group] of byHistory) {
-    const { outcomes } = await evaluateCorpus(history, group.map(t => ({ id: t.id, type: t.type, text: t.question })), { keepTexts: true });
+    const { outcomes } = await evaluateCorpus(history, group.map(t => ({
+      id: t.id, type: t.type, text: t.question, relevant: t.evidence,
+      // The question's own date is "now" for relative dates in the query, as it would be in use.
+      referenceDate: (t.date && Date.parse(t.date)) || undefined,
+    })), { keepTexts: true });
+    const retrieved = new Map(outcomes.map(o => [o.id, o.retrieved]));
     const texts = new Map(outcomes.map(o => [o.id, o.texts ?? []]));
     const dateOf = new Map(history.map(i => [i.text, i.createdAt]));
     for (const t of group) {
-      t.context = (texts.get(t.id) ?? []).map(x => (dateOf.get(x) ? `[${dateOf.get(x)}] ${x}` : x)).join('\n\n');
+      if (t.evidence) t.evidenceRetrieved = `${t.evidence.filter(id => retrieved.get(t.id)?.includes(id)).length}/${t.evidence.length}`;
+      // Each retrieved item in its own dated block, oldest first. With only a date on a first
+      // line, a model reading several long sessions couldn't tell which date a message had.
+      const items = (texts.get(t.id) ?? [])
+        .map(x => ({ text: x, date: dateOf.get(x) ?? '' }))
+        .sort((a, b) => (Date.parse(a.date) || 0) - (Date.parse(b.date) || 0));
+      t.context = items
+        .map((x, i) => `=== Conversation ${i + 1} of ${items.length}${x.date ? `, dated ${x.date}` : ''} ===\n${x.text}\n=== End of conversation ${i + 1} ===`)
+        .join('\n\n');
     }
   }
 }
@@ -171,7 +221,7 @@ async function retrieve(tasks: Task[]): Promise<void> {
 // ── API calls ────────────────────────────────────────────────────────
 
 const usesApi = provider === 'api' || graderProvider === 'api' || extraGrader?.[1] === 'api';
-const usesOpenRouter = graderProvider === 'openrouter' || extraGrader?.[1] === 'openrouter';
+const usesOpenRouter = provider === 'openrouter' || graderProvider === 'openrouter' || extraGrader?.[1] === 'openrouter';
 const client = dryRun || !usesApi ? null : new Anthropic();
 
 function text(msg: Anthropic.Message): string {
@@ -185,6 +235,11 @@ async function answer(t: Task): Promise<{ response: string; inputTokens: number;
   if (provider === 'claude-cli') {
     // The CLI reports no refusal flag and takes no effort setting; input tokens are estimated.
     const response = await claudeCliComplete(ANSWER_SYSTEM, `History:\n\n${context}\n\n${ask}`, answerModel);
+    return { response: response.trim(), inputTokens: estimateTokens(context), ms: performance.now() - started, refused: false };
+  }
+  if (provider === 'openrouter') {
+    // Room for the working and, on reasoning models, the reasoning tokens that count against it.
+    const response = await openRouterComplete(answerModel, `History:\n\n${context}\n\n${ask}`, { system: ANSWER_SYSTEM, maxTokens: 6000 });
     return { response: response.trim(), inputTokens: estimateTokens(context), ms: performance.now() - started, refused: false };
   }
   const msg = await client!.messages.create({
@@ -211,14 +266,20 @@ async function answer(t: Task): Promise<{ response: string; inputTokens: number;
 }
 
 /**
- * The official LongMemEval judge settings: temperature 0, ten tokens for a yes or a no.
- * Through the openai client, as src/llm.ts does: the global fetch leaves this process's event
- * loop empty mid-request, and node exits with the await unsettled.
+ * One OpenRouter call at temperature 0. The default of ten tokens is the official LongMemEval
+ * judge setting: room for a yes or a no. Through the openai client, as src/llm.ts does: the
+ * global fetch leaves this process's event loop empty mid-request, and node exits with the
+ * await unsettled.
  */
 let openRouter: OpenAI | null = null;
-async function openRouterComplete(model: string, prompt: string): Promise<string> {
+async function openRouterComplete(model: string, prompt: string, opts: { system?: string; maxTokens?: number } = {}): Promise<string> {
   openRouter ??= new OpenAI({ baseURL: 'https://openrouter.ai/api/v1', apiKey: process.env.OPENROUTER_API_KEY });
-  const res = await openRouter.chat.completions.create({ model, messages: [{ role: 'user', content: prompt }], temperature: 0, max_tokens: 10 });
+  const res = await openRouter.chat.completions.create({
+    model,
+    messages: [...(opts.system ? [{ role: 'system' as const, content: opts.system }] : []), { role: 'user' as const, content: prompt }],
+    temperature: 0,
+    max_tokens: opts.maxTokens ?? 10,
+  });
   return res.choices[0]?.message?.content ?? '';
 }
 
@@ -271,17 +332,20 @@ if (usesApi && !process.env.ANTHROPIC_API_KEY) {
   process.exit(1);
 }
 
-interface Graded { id: string; type: string; correct: boolean; extraCorrect?: boolean; refused: boolean; inputTokens: number; ms: number }
+interface Graded { id: string; type: string; correct: boolean; extraCorrect?: boolean; refused: boolean; inputTokens: number; ms: number; response: string; gold?: string; evidenceRetrieved?: string }
 const runResults: Graded[][] = [];
 for (let r = 1; r <= runs; r++) {
   const graded: Graded[] = [];
   await pool(tasks, concurrency, async t => {
     try {
       const a = await answer(t);
-      const prompt = t.grade(a.response);
+      // Factual questions are judged on the final answer alone, which is stricter than the
+      // official script (it judges the whole output). Advice is judged whole: its rubric asks
+      // whether the response uses what is known about the user, and one closing line can't.
+      const prompt = t.grade(t.type === 'single-session-preference' ? a.response : finalAnswer(a.response));
       const correct = !a.refused && await judge(graderProvider, graderModel, prompt);
       const extraCorrect = extraGrader ? !a.refused && await judge(extraGrader[1] as Provider, extraGrader[2], prompt) : undefined;
-      graded.push({ id: t.id, type: t.type, correct, extraCorrect, refused: a.refused, inputTokens: a.inputTokens, ms: a.ms });
+      graded.push({ id: t.id, type: t.type, correct, extraCorrect, refused: a.refused, inputTokens: a.inputTokens, ms: a.ms, response: a.response, gold: t.gold, evidenceRetrieved: t.evidenceRetrieved });
       // One line per question, so a run that is cut short still leaves its outcomes in the log.
       console.error(`  ${correct ? 'correct' : 'wrong  '}${extraGrader ? (extraCorrect ? ' (2nd: correct)' : ' (2nd: wrong)  ') : ''} ${t.type} ${t.id}`);
     } catch (err) {
@@ -327,6 +391,8 @@ const path = writeBenchmarkResult({
     } : {}),
     answerInputTokensPerQuestion: Math.round(all.reduce((s, g) => s + g.inputTokens, 0) / Math.max(1, all.length)),
     answerLatencyMs: percentiles(all.map(g => g.ms)),
+    // The first run's answers, so a wrong one can be traced to retrieval, the answer or the grade.
+    answers: runResults[0].map(g => ({ id: g.id, type: g.type, correct: g.correct, evidenceRetrieved: g.evidenceRetrieved, gold: g.gold, response: g.response })),
   },
   perCategory,
   notes: `Graded by ${graderModel}${/gpt-4o/.test(graderModel) ? ', the judge the official LongMemEval script uses' : ', not the official gpt-4o graders, so not directly comparable with published numbers'}. ` +

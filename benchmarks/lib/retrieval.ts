@@ -21,7 +21,7 @@ import { loadConfig } from '../../src/config.js';
 import { getEmbeddingModelName } from '../../src/llm.js';
 import { cachedEmbed, embedCacheDir } from './embed-cache.js';
 import { buildContextPrefix, estimateTokens } from '../../src/utils.js';
-import { search } from '../../src/search.js';
+import { search, expandToWholeMemories } from '../../src/search.js';
 import { chunkContent } from '../../src/chunker.js';
 import type { SmartMemoryConfig } from '../../src/types.js';
 import { percentiles, writeBenchmarkResult } from './results.js';
@@ -183,7 +183,9 @@ export async function evaluateCorpus(
     }
     const readMs = performance.now() - t;
     const retrieved = dedupe(results.map(r => r.chunk.source));
-    const texts = retrieved.map(s => textBySource.get(s) ?? '');
+    // What a reader gets: each result as a whole memory, through the product's own expansion
+    // (`memory-search` with `wholeMemory`). One result per memory, so sources don't repeat.
+    const texts = opts.keepTexts ? (await expandToWholeMemories(storage, results)).map(r => r.chunk.content) : [];
     const outcome: QueryOutcome = {
       id: q.id, type: q.type, retrieved: retrieved.slice(0, TOP_K), readMs,
       contextTokens: results.reduce((n, r) => n + estimateTokens(r.chunk.content), 0),
@@ -196,8 +198,9 @@ export async function evaluateCorpus(
       outcome.ndcg10 = ndcg(retrieved, q.relevant, 10);
     }
     if (q.answers && q.answers.length > 0) {
-      outcome.answerHit5 = answerHit(texts, q.answers, 5);
-      outcome.answerHit10 = answerHit(texts, q.answers, 10);
+      const sourceTexts = retrieved.map(s => textBySource.get(s) ?? '');
+      outcome.answerHit5 = answerHit(sourceTexts, q.answers, 5);
+      outcome.answerHit10 = answerHit(sourceTexts, q.answers, 10);
     }
     if (opts.keepTexts) outcome.texts = texts;
     outcomes.push(outcome);
