@@ -88,6 +88,8 @@ const ANSWER_SYSTEM =
   'that it was never mentioned; do not answer "zero" or answer about something similar instead.\n' +
   'Finish with one line that starts "Answer:" and gives the answer.';
 
+const startOfDay = (ms: number): number => { const d = new Date(ms); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+
 /** What the judge sees: the final answer, not the working that led to it. */
 const finalAnswer = (response: string): string => response.split(/\bAnswer:/i).pop()!.trim() || response.trim();
 
@@ -211,8 +213,16 @@ async function retrieve(tasks: Task[]): Promise<void> {
       const items = (texts.get(t.id) ?? [])
         .map(x => ({ text: x, date: dateOf.get(x) ?? '' }))
         .sort((a, b) => (Date.parse(a.date) || 0) - (Date.parse(b.date) || 0));
+      // How long before the question each conversation was, worked out here: a model reading ten
+      // dated sessions gets "four weeks ago" wrong more often by arithmetic than by memory.
+      const now = t.date ? Date.parse(t.date) : NaN;
+      const ago = (date: string): string => {
+        const days = Math.round((startOfDay(now) - startOfDay(Date.parse(date))) / 86_400_000);
+        if (!Number.isFinite(days) || days < 0) return '';
+        return days === 0 ? ', the current date' : `, ${days} day${days === 1 ? '' : 's'} before the current date${days >= 14 ? ` (${(days / 7).toFixed(1)} weeks)` : ''}`;
+      };
       t.context = items
-        .map((x, i) => `=== Conversation ${i + 1} of ${items.length}${x.date ? `, dated ${x.date}` : ''} ===\n${x.text}\n=== End of conversation ${i + 1} ===`)
+        .map((x, i) => `=== Conversation ${i + 1} of ${items.length}${x.date ? `, dated ${x.date}${ago(x.date)}` : ''} ===\n${x.text}\n=== End of conversation ${i + 1} ===`)
         .join('\n\n');
     }
   }
@@ -333,6 +343,7 @@ if (dryRun) {
   const t = tasks[0];
   const context = mode === 'memory' ? t.context ?? '' : asHistory(t.history);
   console.log(`dry run: ${tasks.length} questions; first one's context is ~${estimateTokens(context)} tokens`);
+  console.log(context.split('\n').filter(l => l.startsWith('=== Conversation')).join('\n'));
   console.log(`\nGrader prompt for the first question, with a placeholder response:\n\n${t.grade('<model response>')}`);
   process.exit(0);
 }
