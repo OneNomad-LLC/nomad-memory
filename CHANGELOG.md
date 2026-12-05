@@ -11,10 +11,12 @@ Lessons from a production deployment of a memory system that started from this r
 The plan, with what was left out and why, is `docs/plans/production-memory-lessons.md`.
 
 ### Added
-- **Answer accuracy on all of LongMemEval S.** 455 of 500 (91.0%) with gpt-5-mini answering
-  and gpt-4o judging, from the top 10 sessions and no LLM at storage time. `bench:qa` can
+- **Answer accuracy on all of LongMemEval S.** 461 of 500 (92.2%) with gpt-5-mini answering
+  at high reasoning effort and gpt-4o judging, from the top 10 sessions and no LLM at storage
+  time. `bench:qa` can
   answer through OpenRouter (`--provider openrouter`), run chosen questions (`--ids`), pass a
-  reasoning effort, and keeps each answer and the billed tokens in the result file. The
+  reasoning effort, heads each retrieved conversation with how long before the question it
+  was, and keeps each answer and the billed tokens in the result file. The
   README and `BENCHMARKS.md` set it beside what other systems publish; all retrieval
   benchmarks were re-run the same day.
 - **`memory-search` can return the whole memory.** A long memory is stored as pieces and

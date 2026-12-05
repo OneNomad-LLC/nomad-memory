@@ -200,13 +200,13 @@ ANTHROPIC_API_KEY=... npm run bench:qa -- --benchmark beam --size 100K --mode me
 ANTHROPIC_API_KEY=... npm run bench:qa -- --benchmark mab-cr --mode full-context --runs 3
 npm run bench:qa -- --benchmark lme-s --per-type 10 --provider claude-cli   # a sample, on a Claude subscription
 OPENROUTER_API_KEY=... npm run bench:qa -- --benchmark lme-s --ingest chunked --provider openrouter \
-  --answer-model openai/gpt-5-mini --grader-provider openrouter --grader-model openai/gpt-4o-2024-08-06   # the published run
+  --answer-model openai/gpt-5-mini --answer-effort high --grader-provider openrouter --grader-model openai/gpt-4o-2024-08-06   # the published run
 npm run bench:qa -- --benchmark lme-s --dry-run      # build the prompts, call nothing
 ```
 
 In memory mode the answering model reads the top 10 items `search()` returned, each as its
 whole memory (what `memory-search` returns with `wholeMemory`), oldest first, each marked with
-its date. Full-context
+its date and how many days before the question that was. Full-context
 mode is the no-memory baseline: the model reads the whole history, and questions whose
 history exceeds 900K tokens are skipped.
 
@@ -223,6 +223,7 @@ usage limits.
 
 To answer with any model on OpenRouter, pass `--provider openrouter --answer-model <id>`.
 `--answer-effort` is sent only when given; without it a reasoning model runs at its default.
+The published run uses `--answer-effort high`.
 The result file records the tokens OpenRouter billed. `--ids a,b,c` runs only those
 LongMemEval questions.
 
@@ -240,47 +241,59 @@ and the full prompts.
 
 ### The full run
 
-2026-12-05, commit `a55b090`, all 500 LongMemEval S questions, one run. The result file, with
+2026-12-05, commit `a4780c6`, all 500 LongMemEval S questions, one run. The result file, with
 every answer, is
-[`qa-longmemeval-s-memory-full500-gpt5mini-2026-12-05.json`](benchmarks/results/published/qa-longmemeval-s-memory-full500-gpt5mini-2026-12-05.json).
+[`qa-longmemeval-s-memory-full500-gpt5mini-high-2026-12-05.json`](benchmarks/results/published/qa-longmemeval-s-memory-full500-gpt5mini-high-2026-12-05.json).
 
-`openai/gpt-5-mini` answered through OpenRouter at its default reasoning effort, after reading
-the top 10 sessions nomad-memory retrieved: 27,700 tokens a question as billed. Sessions were
-stored as pieces (`--ingest chunked`) with no LLM at storage time. `gpt-4o-2024-08-06` judged.
+`openai/gpt-5-mini` answered through OpenRouter at high reasoning effort, after reading the top
+10 sessions nomad-memory retrieved: 27,700 tokens a question as billed. Each session is headed
+with its date and how many days before the question that was. Sessions were stored as pieces
+(`--ingest chunked`) with no LLM at storage time. `gpt-4o-2024-08-06` judged.
 
 | Question type | Correct | Accuracy |
 |---|---|---|
-| single-session-assistant | 55 of 56 | 98.2% |
+| single-session-assistant | 56 of 56 | 100% |
+| single-session-preference | 29 of 30 | 96.7% |
 | knowledge-update | 75 of 78 | 96.2% |
 | single-session-user | 66 of 70 | 94.3% |
-| temporal-reasoning | 120 of 133 | 90.2% |
-| single-session-preference | 27 of 30 | 90.0% |
-| multi-session | 112 of 133 | 84.2% |
-| All | 455 of 500 | 91.0% |
+| temporal-reasoning | 124 of 133 | 93.2% |
+| multi-session | 111 of 133 | 83.5% |
+| All | 461 of 500 | 92.2% |
 
 The 30 abstention questions are counted inside their types, as the dataset labels them; 26 of
 the 30 were right. The unweighted average of the six types, which is how Mastra reports, is
-92.2%.
+94.0%.
 
-Where the 45 misses came from:
+Where the 39 misses came from:
 
-- 8 were missing an evidence session in the top 10. Retrieval had every evidence session for
-  456 of the 470 questions that label any.
-- 33 had every evidence session and the answer was still wrong. Most are counts and totals
+- 9 were missing an evidence session in the top 10. Retrieval had every evidence session for
+  457 of the 470 questions that label any. The missing sessions are mostly about something
+  else and hold the fact as an aside ("by the way, I just got a smoker today").
+- 26 had every evidence session and the answer was still wrong. Most are counts and totals
   over several sessions, where the reader counted an item from a look-alike session in the
-  haystack or split one event into two. Some gold answers are loose: the store in "Where did
-  I redeem a $5 coupon?" is never stated, only implied.
+  haystack or split one event into two. Some gold answers don't follow from the sessions: one
+  calls a chandelier a piece of jewelry, and one counts 15 weeks between two sessions dated
+  81 days apart.
 - 4 were abstention questions the reader answered.
 
 The answering prompt asks for the facts with their dates, then the reasoning, then one line
 starting "Answer:". Factual questions are judged on that line alone, which is stricter than
-the official script; preference questions are judged on the whole response. The prompt was
-written against a 70-question sample of this benchmark before the full run, so those 70 are
-not unseen.
+the official script; preference questions are judged on the whole response.
 
-The run cost $4.75: 13.8M input tokens and 0.5M output tokens for gpt-5-mini, 0.12M for the
-judge. It ran before the relative-date change in [Results](#results), which moved retrieval
-on this set from 96.8% to 97.2%.
+The run is not blind to the benchmark. The prompt was written against a 70-question sample
+of it, and high effort and the days-before headers were chosen after trying them on 91
+questions: the 45 an earlier run missed and 46 it got right.
+
+That earlier run, the same day at commit `a55b090`, used the default reasoning effort and no
+days-before headers and scored 455 of 500, 91.0%
+([result file](benchmarks/results/published/qa-longmemeval-s-memory-full500-gpt5mini-default-2026-12-05.json)).
+Between the two, 15 answers went from wrong to right and 9 from right to wrong, so the gain
+of 6 is small beside the 24 answers that changed. Reading each session separately into
+notes and answering from the notes was tried on the same 91 questions and did no better than
+high effort.
+
+The run cost $6.73: 13.9M input tokens and 1.5M output tokens for gpt-5-mini, 0.12M for the
+judge. The default-effort run cost $4.75.
 
 ### The earlier sample
 
@@ -303,7 +316,7 @@ What hasn't run:
 
 - The full-context baseline, so there is no measure yet of what memory adds over handing the
   model the whole history.
-- The full 500 with any other answering model, or a second run to put a spread on 91.0%.
+- The full 500 with any other answering model, or a repeat of the same run to put a spread on 92.2%.
 - QA from short pieces. The reader got whole sessions; `memory-search` returns the matched
   piece unless asked for the whole memory.
 - BEAM and MemoryAgentBench QA.
@@ -333,7 +346,7 @@ stricter recall_all@10 is the number we lead with: 97.2% on S.
 | Mem0, token-efficient algorithm | 94.4% | not named | not named | [Mem0](https://mem0.ai/blog/mem0-the-token-efficient-memory-algorithm) |
 | Mastra, observational memory | 93.3% | Gemini 3 Pro | gpt-4o | [Mastra](https://mastra.ai/research/observational-memory) |
 | Hindsight | 91.4% | Gemini 3 Pro | GPT-OSS 120B | [Hindsight paper](https://arxiv.org/abs/2512.12818) |
-| **Nomad Memory** | **91.0%** | gpt-5-mini | gpt-4o | [the full run](#the-full-run) |
+| **Nomad Memory** | **92.2%** | gpt-5-mini | gpt-4o | [the full run](#the-full-run) |
 | Supermemory | 85.2% | Gemini 3 Pro | not checked | [a third-party review](https://dev.to/andrew-ooo/supermemory-review-1-ai-memory-engine-on-longmemeval-3k0e), citing Supermemory |
 | Mastra, observational memory | 84.2% | gpt-4o | gpt-4o | [Mastra](https://mastra.ai/research/observational-memory) |
 | Supermemory | 81.6% | gpt-4o | gpt-4o | [Hindsight paper](https://arxiv.org/abs/2512.12818), citing Supermemory |
@@ -345,8 +358,8 @@ All rows are the full 500 questions. They were still not produced the same way.
 - Mastra's gpt-5-mini row is the closest to ours: the same answering model, the same judge,
   and about 30,000 tokens of context a question against our 27,700. Its 94.9% is the
   unweighted average of the six question types; its raw count is 468 of 500, 93.6%
-  ([an audit](https://arxiv.org/abs/2609.38021) says the same). Ours is 455 of 500, and 92.2%
-  by the six-type average. So the gap on equal terms is 13 questions.
+  ([an audit](https://arxiv.org/abs/2609.38021) says the same). Ours is 461 of 500, and 94.0%
+  by the six-type average. So the gap on equal terms is 7 questions.
 - The systems above us use an LLM when storing. Mastra has gemini-2.5-flash rewrite each
   conversation into dated observations; Mem0 and Hindsight extract facts. Our run stored the
   raw sessions with a local embedding model and keyword search, and no LLM. nomad-memory has
@@ -360,7 +373,8 @@ All rows are the full 500 questions. They were still not produced the same way.
 - Vendors report their own numbers, and independent reruns come out lower.
   [One paper](https://arxiv.org/abs/2610.24671) measured Mem0 at 57.0% on LongMemEval S in
   its own setup. Ours is our own number too.
-- It is one run. We haven't measured the spread between runs.
+- Two runs of ours with different settings differed by 6 questions, with 24 answers
+  changing. A gap of a few questions between any two rows here means little.
 
 ### BEAM
 
