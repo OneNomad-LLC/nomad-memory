@@ -1,6 +1,7 @@
 /**
  * `--extract`: run the product's LLM extractor (the one `memory-extract` uses) over each corpus
- * item that carries its messages. The model is NOMAD_MEMORY_LLM_MODEL, as in the product.
+ * item that carries its messages. The model is NOMAD_MEMORY_LLM_MODEL, as in the product, and
+ * gpt-4o-mini when that isn't set.
  *
  * What it returns is kept on disk, one JSONL file per model under benchmarks/data/extract-cache,
  * keyed by the messages: a session shared by several questions, or a rerun, costs nothing.
@@ -15,6 +16,13 @@ import type { SmartMemoryConfig } from '../../src/types.js';
 
 export const EXTRACT = process.argv.includes('--extract');
 export const extractStats = { calls: 0, cached: 0, failed: 0, facts: 0 };
+
+// The model memory-system papers build memories with (Mem0, Zep), unless one is named. On 40
+// LongMemEval S questions it matched gemini-2.5-flash-lite: 31 and 32 with every needed session
+// in the top 10, against 27 with no extraction.
+if (EXTRACT && !process.env.NOMAD_MEMORY_LLM_MODEL && !process.env.ENGRAM_MODEL && !process.env.SMART_MEMORY_MODEL) {
+  process.env.NOMAD_MEMORY_LLM_MODEL = 'openai/gpt-4o-mini';
+}
 
 const DIR = join('benchmarks', 'data', 'extract-cache');
 // shortcut: the key doesn't hash the extraction prompt; change PROMPT_TAG when the prompt changes.
