@@ -87,6 +87,9 @@ const ANSWER_SYSTEM =
   'Say you don\'t know only when the conversations hold nothing that answers the question, and say what is missing. ' +
   'If the question takes for granted something the conversations never mention (an event, an item, a place), say ' +
   'that it was never mentioned; do not answer "zero" or answer about something similar instead.\n' +
+  'Otherwise commit to one answer. Where the conversations leave room for doubt (a date that could fall either side ' +
+  'of a cut-off, an item that may or may not count, a figure stated loosely), pick the most likely reading and give ' +
+  'it plainly. Do not give ranges, alternatives or "at least", and do not ask the user for more details.\n' +
   'Finish with one line that starts "Answer:" and gives the answer.';
 
 /**
