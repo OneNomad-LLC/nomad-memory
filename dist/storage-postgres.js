@@ -547,7 +547,8 @@ function pgRowToChunk(row, embeddingDim = 384) {
         recallOutcomes: meta.recallOutcomes ?? [],
         stability: meta.stability ?? 1.0,
         difficulty: meta.difficulty ?? 0.3,
-        temporalAnchor: meta.temporalAnchor ?? undefined,
+        // 0 is how an unset anchor is stored; read as 0 it would date the memory to 1970.
+        temporalAnchor: meta.temporalAnchor || undefined,
         consolidationLevel: meta.consolidationLevel ?? 0,
         sourceChunkIds: meta.sourceChunkIds,
         embeddingVersion: meta.embeddingVersion ?? 1,

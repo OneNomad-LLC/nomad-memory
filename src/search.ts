@@ -304,8 +304,19 @@ export async function search(
     for (const chunk of allChunks) {
       if (scored.has(chunk.id)) continue; // Already in candidates
       if (chunk.consolidationLevel === -1) continue; // Parent containers are never results
-      const chunkTime = chunk.temporalAnchor ?? new Date(chunk.createdAt).getTime();
 
+      // A memory from the day the query points at ("10 days ago") comes in on that alone,
+      // below anything that matched.
+      const closeness = Math.max(0, ...querySignals.dates.map(qd => relativeCloseness(chunk, qd)));
+      if (closeness > 0) {
+        scored.set(chunk.id, { chunk, score: RELATIVE_DAY_BOOST / 2 * closeness * bonusScale });
+        continue;
+      }
+
+      // A month or a year takes in memories by the date their text mentions, not by when they
+      // were stored: by storage date it would take in everything from that month or year.
+      const chunkTime = chunk.temporalAnchor;
+      if (chunkTime === undefined) continue;
       for (const win of windows) {
         if (chunkTime >= win.start && chunkTime <= win.end) {
           // Base score proportional to how close to center of window
@@ -499,6 +510,25 @@ export async function search(
   return results;
 }
 
+/**
+ * Swap each matched piece of a long memory for the whole memory it came from.
+ *
+ * Search matches on pieces, because a piece embeds one topic and a whole conversation embeds
+ * an average of many. A reader often needs the text around the match, though: the date, who
+ * said it, the sentence before. On a 60-question sample of LongMemEval S, matching on pieces
+ * put every needed session in the top 10 for 98.3% of questions, against 93.3% when whole
+ * sessions were matched directly.
+ *
+ * The result keeps the piece's id and score; `matchedPiece` holds the text that matched.
+ */
+export async function expandToWholeMemories(storage: Storage, results: SearchResult[]): Promise<SearchResult[]> {
+  return Promise.all(results.map(async r => {
+    if (!r.chunk.parentChunkId) return r;
+    const parent = await storage.getChunk(r.chunk.parentChunkId);
+    return parent ? { ...r, chunk: { ...r.chunk, content: parent.content }, matchedPiece: r.chunk.content } : r;
+  }));
+}
+
 // ─────────────────────────────────────────────────────────────────────
 // QUERY SIGNAL EXTRACTION
 // ─────────────────────────────────────────────────────────────────────
@@ -534,7 +564,55 @@ interface ParsedDate {
   month?: number;
   day?: number;
   raw: string;
+  /**
+   * Set when the date was worked out from a phrase ("10 days ago", "last Tuesday") and not
+   * written in the query. `raw` is then the phrase, which says nothing about a memory that
+   * happens to contain it. With a day, it is how many days either side still count as "then":
+   * people round, so "four weeks ago" is a few days wide and "two months ago" wider.
+   */
+  slackDays?: number;
 }
+
+const DAY_MS = 86_400_000;
+const WEEKDAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+
+/** A date `days` before `nowMs`, as a relative ParsedDate. */
+function daysBefore(nowMs: number, days: number, slackDays: number, raw: string): ParsedDate {
+  const d = new Date(nowMs);
+  d.setDate(d.getDate() - days);
+  return { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), raw, slackDays };
+}
+
+/** "N days|weeks|months ago" as a day, with the slack its unit allows. */
+function unitsAgo(nowMs: number, n: number, unit: string, raw: string): ParsedDate {
+  if (unit.startsWith('day')) return daysBefore(nowMs, n, n >= 7 ? 1 : 0, raw);
+  if (unit.startsWith('week')) return daysBefore(nowMs, n * 7, 3, raw);
+  const d = new Date(nowMs);
+  d.setMonth(d.getMonth() - n);
+  return { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), raw, slackDays: 10 };
+}
+
+/**
+ * How close a memory's day is to a relative date: 1 on the day itself, falling to 0 a few
+ * days past the slack. Counted in calendar days, so a memory from that evening is as close
+ * as one from that morning. 0 for dates that aren't relative days.
+ */
+function relativeCloseness(chunk: StoredChunk, qd: ParsedDate): number {
+  if (qd.slackDays === undefined || !qd.year || !qd.month || !qd.day) return 0;
+  const t = new Date(chunk.temporalAnchor ?? chunk.createdAt);
+  if (Number.isNaN(t.getTime())) return 0;
+  const chunkDay = new Date(t.getFullYear(), t.getMonth(), t.getDate()).getTime();
+  const off = Math.abs(Math.round((chunkDay - new Date(qd.year, qd.month - 1, qd.day).getTime()) / DAY_MS));
+  return Math.max(0, 1 - off / (qd.slackDays + 4));
+}
+
+/**
+ * Up to +0.1 for a memory from the day a relative date points at: enough to settle which of
+ * several matching memories is meant, not enough to beat a match. A store can hold dozens of
+ * memories from one day, and at +0.5 they filled the results (LongMemEval S, every needed
+ * session in the top 10: 96.0% at +0.5, 97.2% at +0.1, 96.8% with no boost).
+ */
+const RELATIVE_DAY_BOOST = 0.1;
 
 const MONTH_MAP: Record<string, number> = {
   january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
@@ -581,52 +659,37 @@ function extractQuerySignals(query: string, referenceDateMs?: number): QuerySign
   // Relative dates — all anchored to nowMs (overridable for benchmarks)
   const lower = query.toLowerCase();
   const now_date = new Date(nowMs);
-  if (lower.includes('yesterday')) {
-    const d = new Date(nowMs - 86_400_000);
-    dates.push({ year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), raw: 'yesterday' });
-  }
+  if (lower.includes('yesterday')) dates.push(daysBefore(nowMs, 1, 0, 'yesterday'));
   if (lower.includes('today') || lower.includes('this morning') || lower.includes('tonight')) {
-    dates.push({ year: now_date.getFullYear(), month: now_date.getMonth() + 1, day: now_date.getDate(), raw: 'today' });
+    dates.push(daysBefore(nowMs, 0, 0, 'today'));
   }
-  if (lower.includes('last week')) {
-    const d = new Date(nowMs - 7 * 86_400_000);
-    dates.push({ year: d.getFullYear(), month: d.getMonth() + 1, raw: 'last week' });
-  }
+  if (lower.includes('last week')) dates.push(daysBefore(nowMs, 7, 4, 'last week'));
+  // Whole months and years stay as wide as they are; slackDays only marks them as relative.
   if (lower.includes('last month')) {
     const d = new Date(now_date.getFullYear(), now_date.getMonth() - 1, 15);
-    dates.push({ year: d.getFullYear(), month: d.getMonth() + 1, raw: 'last month' });
+    dates.push({ year: d.getFullYear(), month: d.getMonth() + 1, raw: 'last month', slackDays: 0 });
   }
   if (lower.includes('this month')) {
-    dates.push({ year: now_date.getFullYear(), month: now_date.getMonth() + 1, raw: 'this month' });
+    dates.push({ year: now_date.getFullYear(), month: now_date.getMonth() + 1, raw: 'this month', slackDays: 0 });
   }
   if (lower.includes('last year')) {
-    dates.push({ year: now_date.getFullYear() - 1, raw: 'last year' });
+    dates.push({ year: now_date.getFullYear() - 1, raw: 'last year', slackDays: 0 });
   }
   if (lower.includes('this year')) {
-    dates.push({ year: now_date.getFullYear(), raw: 'this year' });
+    dates.push({ year: now_date.getFullYear(), raw: 'this year', slackDays: 0 });
   }
-  // "N days/weeks/months ago" — anchored to nowMs
-  for (const m of lower.matchAll(/(\d+)\s+(days?|weeks?|months?)\s+ago/g)) {
-    const n = parseInt(m[1], 10);
-    const unit = m[2].startsWith('day') ? 86_400_000 : m[2].startsWith('week') ? 7 * 86_400_000 : 30 * 86_400_000;
-    const d = new Date(nowMs - n * unit);
-    dates.push({ year: d.getFullYear(), month: d.getMonth() + 1, day: unit === 86_400_000 ? d.getDate() : undefined, raw: m[0] });
-  }
-  // "a/an week/month/day ago" → 1 unit
-  for (const m of lower.matchAll(/\b(?:an?|one)\s+(day|week|month)\s+ago\b/g)) {
-    const unit = m[1] === 'day' ? 86_400_000 : m[1] === 'week' ? 7 * 86_400_000 : 30 * 86_400_000;
-    const d = new Date(nowMs - unit);
-    dates.push({ year: d.getFullYear(), month: d.getMonth() + 1, day: unit === 86_400_000 ? d.getDate() : undefined, raw: m[0] });
-  }
-  // "two/three/etc weeks/days/months ago"
+  // "10 days ago", "a week ago", "two months ago" — anchored to nowMs
   const wordNums: Record<string, number> = {
-    two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+    a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
   };
-  for (const m of lower.matchAll(/\b(two|three|four|five|six|seven|eight|nine|ten)\s+(days?|weeks?|months?)\s+ago\b/g)) {
-    const n = wordNums[m[1]];
-    const unit = m[2].startsWith('day') ? 86_400_000 : m[2].startsWith('week') ? 7 * 86_400_000 : 30 * 86_400_000;
-    const d = new Date(nowMs - n * unit);
-    dates.push({ year: d.getFullYear(), month: d.getMonth() + 1, day: unit === 86_400_000 ? d.getDate() : undefined, raw: m[0] });
+  for (const m of lower.matchAll(/\b(\d+|an?|one|two|three|four|five|six|seven|eight|nine|ten)\s+(days?|weeks?|months?)\s+ago\b/g)) {
+    dates.push(unitsAgo(nowMs, wordNums[m[1]] ?? parseInt(m[1], 10), m[2], m[0]));
+  }
+  // "last Tuesday": the most recent one before today. A bare weekday is left alone, since
+  // "what do I do on Sundays" is not about a date.
+  for (const m of lower.matchAll(/\b(?:last|this past|past)\s+(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/g)) {
+    const back = (now_date.getDay() - WEEKDAYS.indexOf(m[1]) + 7) % 7 || 7;
+    dates.push(daysBefore(nowMs, back, 0, m[0]));
   }
 
   // ── Entity extraction (proper nouns) ───────────────────────────
@@ -760,8 +823,14 @@ function temporalBoost(chunk: StoredChunk, queryDates: ParsedDate[]): number {
   const contentLower = chunk.content.toLowerCase();
 
   for (const qd of queryDates) {
-    // Exact date string match in content
-    if (qd.raw && contentLower.includes(qd.raw.toLowerCase())) {
+    if (qd.slackDays !== undefined && qd.day) {
+      maxBoost = Math.max(maxBoost, RELATIVE_DAY_BOOST * relativeCloseness(chunk, qd));
+      continue;
+    }
+
+    // Exact date string match in content. Not for a phrase like "last month": a memory that
+    // says "last month" is about the month before it was written.
+    if (qd.slackDays === undefined && qd.raw && contentLower.includes(qd.raw.toLowerCase())) {
       maxBoost = Math.max(maxBoost, 0.4);
       continue;
     }
@@ -867,6 +936,7 @@ function buildTimeWindows(signals: QuerySignals): TimeWindow[] {
   const windows: TimeWindow[] = [];
 
   for (const qd of signals.dates) {
+    if (qd.slackDays !== undefined && qd.day) continue; // relative days are scored by relativeCloseness
     if (qd.year && qd.month && qd.day) {
       // Specific date: +/- 3 days
       const center = new Date(qd.year, qd.month - 1, qd.day).getTime();

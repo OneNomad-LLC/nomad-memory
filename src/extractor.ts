@@ -175,7 +175,7 @@ export async function extractFromConversation(
 
 // ── LLM-powered extraction ──────────────────────────────────────────
 
-async function llmExtract(
+export async function llmExtract(
   config: SmartMemoryConfig,
   messages: Array<{ role: string; content: string }>
 ): Promise<Array<Record<string, any>>> {

@@ -7,6 +7,10 @@ export declare function extractFromConversation(config: SmartMemoryConfig, stora
 }>, conversationId: string, opts?: {
     forceExtract?: boolean;
 }): Promise<StoredChunk[]>;
+export declare function llmExtract(config: SmartMemoryConfig, messages: Array<{
+    role: string;
+    content: string;
+}>): Promise<Array<Record<string, any>>>;
 /**
  * Keep only LLM candidates that cite at least one user message in this batch. Where a memory
  * comes from is decided by the messages it cites, never by what the model says about it: a

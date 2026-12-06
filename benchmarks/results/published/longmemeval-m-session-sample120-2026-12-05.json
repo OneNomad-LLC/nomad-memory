@@ -1,0 +1,2515 @@
+{
+  "version": "1.6.0",
+  "commit": "d27c142",
+  "ranAt": "2026-12-05T08:46:12.272Z",
+  "benchmark": "longmemeval-m-session",
+  "durationMs": 1504309,
+  "config": {
+    "dataset": "longmemeval_m_cleaned.json",
+    "granularity": "session",
+    "perType": 20,
+    "questionLimit": null,
+    "embeddingModel": "Xenova/bge-small-en-v1.5",
+    "topK": 10,
+    "embedChars": 2000,
+    "runs": 1,
+    "hardware": {
+      "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+      "cores": 16,
+      "memoryGb": 31,
+      "os": "win32 10.0.26300",
+      "node": "v25.8.2",
+      "embeddingDevice": "cpu"
+    },
+    "embedCache": true,
+    "ingest": "whole"
+  },
+  "results": {
+    "recallAll5": {
+      "mean": 0.7417,
+      "std": 0
+    },
+    "recallAll10": {
+      "mean": 0.7833,
+      "std": 0
+    },
+    "ndcg10": {
+      "mean": 0.715,
+      "std": 0
+    },
+    "recallAny5": {
+      "mean": 0.825,
+      "std": 0
+    },
+    "recallAny10": {
+      "mean": 0.875,
+      "std": 0
+    },
+    "readMs.p50": {
+      "mean": 120.4,
+      "std": 0
+    },
+    "readMs.p95": {
+      "mean": 166.1,
+      "std": 0
+    },
+    "writeMs.p50": {
+      "mean": 30.7,
+      "std": 0
+    },
+    "writeMs.p95": {
+      "mean": 42.7,
+      "std": 0
+    },
+    "contextTokensPerQuery": {
+      "mean": 31760,
+      "std": 0
+    },
+    "excludedNoEvidence": 0,
+    "runs": [
+      {
+        "questions": 120,
+        "recallAll5": 0.7417,
+        "recallAll5N": 120,
+        "recallAll10": 0.7833,
+        "recallAll10N": 120,
+        "ndcg10": 0.715,
+        "ndcg10N": 120,
+        "recallAny5": 0.825,
+        "recallAny5N": 120,
+        "recallAny10": 0.875,
+        "recallAny10N": 120,
+        "readMs": {
+          "p50": 120.4,
+          "p95": 166.1,
+          "p99": 172.2,
+          "avg": 126.4,
+          "min": 96.6,
+          "max": 178.3
+        },
+        "writeMs": {
+          "p50": 30.7,
+          "p95": 42.7,
+          "p99": 47.2,
+          "avg": 25.8,
+          "min": 0.1,
+          "max": 2275.6
+        },
+        "contextTokensPerQuery": 31760
+      }
+    ]
+  },
+  "perCategory": {
+    "knowledge-update": {
+      "questions": 20,
+      "recallAll5": 0.75,
+      "recallAll5N": 20,
+      "recallAll10": 0.85,
+      "recallAll10N": 20,
+      "ndcg10": 0.7976,
+      "ndcg10N": 20,
+      "recallAny5": 0.95,
+      "recallAny5N": 20,
+      "recallAny10": 1,
+      "recallAny10N": 20,
+      "readMs": {
+        "p50": 126.2,
+        "p95": 172.2,
+        "p99": 172.2,
+        "avg": 128.3,
+        "min": 102.8,
+        "max": 172.2
+      },
+      "contextTokensPerQuery": 32487
+    },
+    "multi-session": {
+      "questions": 20,
+      "recallAll5": 0.75,
+      "recallAll5N": 20,
+      "recallAll10": 0.75,
+      "recallAll10N": 20,
+      "ndcg10": 0.8311,
+      "ndcg10N": 20,
+      "recallAny5": 0.9,
+      "recallAny5N": 20,
+      "recallAny10": 1,
+      "recallAny10N": 20,
+      "readMs": {
+        "p50": 123.5,
+        "p95": 169.4,
+        "p99": 169.4,
+        "avg": 127.5,
+        "min": 102.5,
+        "max": 169.4
+      },
+      "contextTokensPerQuery": 30515
+    },
+    "single-session-assistant": {
+      "questions": 20,
+      "recallAll5": 1,
+      "recallAll5N": 20,
+      "recallAll10": 1,
+      "recallAll10N": 20,
+      "ndcg10": 0.9815,
+      "ndcg10N": 20,
+      "recallAny5": 1,
+      "recallAny5N": 20,
+      "recallAny10": 1,
+      "recallAny10N": 20,
+      "readMs": {
+        "p50": 121.9,
+        "p95": 166,
+        "p99": 166,
+        "avg": 123.9,
+        "min": 104.7,
+        "max": 166
+      },
+      "contextTokensPerQuery": 29444
+    },
+    "single-session-preference": {
+      "questions": 20,
+      "recallAll5": 0.55,
+      "recallAll5N": 20,
+      "recallAll10": 0.6,
+      "recallAll10N": 20,
+      "ndcg10": 0.4456,
+      "ndcg10N": 20,
+      "recallAny5": 0.55,
+      "recallAny5N": 20,
+      "recallAny10": 0.6,
+      "recallAny10N": 20,
+      "readMs": {
+        "p50": 116.3,
+        "p95": 164.4,
+        "p99": 164.4,
+        "avg": 126,
+        "min": 103.6,
+        "max": 164.4
+      },
+      "contextTokensPerQuery": 35102
+    },
+    "single-session-user": {
+      "questions": 20,
+      "recallAll5": 0.65,
+      "recallAll5N": 20,
+      "recallAll10": 0.7,
+      "recallAll10N": 20,
+      "ndcg10": 0.5016,
+      "ndcg10N": 20,
+      "recallAny5": 0.65,
+      "recallAny5N": 20,
+      "recallAny10": 0.7,
+      "recallAny10N": 20,
+      "readMs": {
+        "p50": 116.2,
+        "p95": 168.4,
+        "p99": 168.4,
+        "avg": 118.2,
+        "min": 96.6,
+        "max": 168.4
+      },
+      "contextTokensPerQuery": 30716
+    },
+    "temporal-reasoning": {
+      "questions": 20,
+      "recallAll5": 0.75,
+      "recallAll5N": 20,
+      "recallAll10": 0.8,
+      "recallAll10N": 20,
+      "ndcg10": 0.7327,
+      "ndcg10N": 20,
+      "recallAny5": 0.9,
+      "recallAny5N": 20,
+      "recallAny10": 0.95,
+      "recallAny10N": 20,
+      "readMs": {
+        "p50": 136.3,
+        "p95": 178.3,
+        "p99": 178.3,
+        "avg": 134.2,
+        "min": 108.5,
+        "max": 178.3
+      },
+      "contextTokensPerQuery": 32297
+    }
+  },
+  "perQuestion": [
+    {
+      "questionId": "7161e7e2",
+      "questionType": "single-session-assistant",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 166,
+      "retrievedSessionIds": [
+        "answer_sharegpt_5Lzox6N_0",
+        "128f4e4d_1",
+        "f0c6ddb9_2",
+        "9bb51452_2",
+        "32545108_1",
+        "61b27d67_4",
+        "6e672b84_1",
+        "338ac116_1",
+        "sharegpt_ukFQmXx_0",
+        "e22fd738_1"
+      ]
+    },
+    {
+      "questionId": "c4f10528",
+      "questionType": "single-session-assistant",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 144,
+      "retrievedSessionIds": [
+        "answer_ultrachat_234453",
+        "e6ce8c50",
+        "ultrachat_135519",
+        "3a4012a5_5",
+        "92edd095_2",
+        "77b3e2a5",
+        "ultrachat_530822",
+        "ultrachat_438078",
+        "0cd57281_1",
+        "742dffbc_1"
+      ]
+    },
+    {
+      "questionId": "89527b6b",
+      "questionType": "single-session-assistant",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 111,
+      "retrievedSessionIds": [
+        "sharegpt_YkWn1Ne_0",
+        "answer_sharegpt_YkWn1Ne_0",
+        "fe5a5209_3",
+        "sharegpt_AnlAeg9_9",
+        "sharegpt_yoSUjfa_5",
+        "6172cc72_2",
+        "562addbd_1",
+        "ultrachat_391029",
+        "f0d1c82f_2",
+        "ultrachat_513680"
+      ]
+    },
+    {
+      "questionId": "e9327a54",
+      "questionType": "single-session-assistant",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 114,
+      "retrievedSessionIds": [
+        "answer_ultrachat_480665",
+        "ea6ec88e_3",
+        "76703db4_1",
+        "7ae303b7_1",
+        "c391d96b_2",
+        "9f12daa1_2",
+        "0c636f88_1",
+        "a76e7e3c_3",
+        "dfd75686_1",
+        "4496ec42_1"
+      ]
+    },
+    {
+      "questionId": "4c36ccef",
+      "questionType": "single-session-assistant",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 134,
+      "retrievedSessionIds": [
+        "answer_ultrachat_448704",
+        "af4d4ecd_9",
+        "246ceaa0",
+        "3f7acd6b",
+        "c492874c_2",
+        "e0bd5f14_2",
+        "ffaaf77a_1",
+        "1a892e14",
+        "7799c27b_1",
+        "d31c3ec8_1"
+      ]
+    },
+    {
+      "questionId": "6ae235be",
+      "questionType": "single-session-assistant",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 127,
+      "retrievedSessionIds": [
+        "answer_sharegpt_IUWQYGQ_0",
+        "fd7a9366_2",
+        "f27e27f9_3",
+        "ultrachat_397106",
+        "0afa904a",
+        "ultrachat_348855",
+        "7b997849_3",
+        "0385782a",
+        "ad12a3a2_4",
+        "91c71874_2"
+      ]
+    },
+    {
+      "questionId": "7e00a6cb",
+      "questionType": "single-session-assistant",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 127,
+      "retrievedSessionIds": [
+        "answer_ultrachat_370515",
+        "05a37787",
+        "96eeaa56",
+        "4f3b0353_2",
+        "691919e5_4",
+        "a196f807_2",
+        "0e69d205_3",
+        "84048eba_3",
+        "3a1ea336_1",
+        "48613514_2"
+      ]
+    },
+    {
+      "questionId": "1903aded",
+      "questionType": "single-session-assistant",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 115,
+      "retrievedSessionIds": [
+        "answer_sharegpt_hA7AkP3_0",
+        "9f8fc173_2",
+        "6c1c5bc3_2",
+        "92f1ea4d_3",
+        "b3642bd9_1",
+        "e53eeddf_1",
+        "1881e7db_2",
+        "90610224",
+        "sharegpt_ntu1Cds_0",
+        "576236f2"
+      ]
+    },
+    {
+      "questionId": "ceb54acb",
+      "questionType": "single-session-assistant",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 105,
+      "retrievedSessionIds": [
+        "answer_sharegpt_cGdjmYo_0",
+        "e0fd9761",
+        "a4b774c4",
+        "fb721812_2",
+        "sharegpt_bJh9LPd_0",
+        "6d920fa0_1",
+        "3489e0eb",
+        "1b114a0d",
+        "85465d5a",
+        "1c95e152_3"
+      ]
+    },
+    {
+      "questionId": "f523d9fe",
+      "questionType": "single-session-assistant",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 114,
+      "retrievedSessionIds": [
+        "answer_sharegpt_m2xJfjo_0",
+        "5b4d2438_2",
+        "ultrachat_148981",
+        "232128ef_2",
+        "0dcfb511_4",
+        "604de0a3_1",
+        "ac0a8115_3",
+        "e41b78c7_1",
+        "sharegpt_vTqW6SN_0",
+        "5dac7cc2_2"
+      ]
+    },
+    {
+      "questionId": "0e5e2d1a",
+      "questionType": "single-session-assistant",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 116,
+      "retrievedSessionIds": [
+        "answer_ultrachat_113156",
+        "27099532_1",
+        "e10c32ec",
+        "39911f94",
+        "7c654fcd_2",
+        "sharegpt_NQUkQYm_0",
+        "babfc4fb_1",
+        "af20772a_2",
+        "4ee90c12",
+        "ultrachat_265157"
+      ]
+    },
+    {
+      "questionId": "fea54f57",
+      "questionType": "single-session-assistant",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 113,
+      "retrievedSessionIds": [
+        "answer_ultrachat_187684",
+        "2c9be98a_2",
+        "ultrachat_577800",
+        "150756fc_2",
+        "sharegpt_XgksWad_7",
+        "98e1dcd8_3",
+        "455ef014_2",
+        "708e39b6_2",
+        "76703db4_4",
+        "bdcbe215_2"
+      ]
+    },
+    {
+      "questionId": "cc539528",
+      "questionType": "single-session-assistant",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 107,
+      "retrievedSessionIds": [
+        "answer_ultrachat_374124",
+        "135e7d9d_2",
+        "sharegpt_Nlk1nK5_4",
+        "5c16fe0b_2",
+        "11a28e04",
+        "68d79d00",
+        "sharegpt_b0HUH6Q_8",
+        "09ae9293_2",
+        "sharegpt_oupYesN_7",
+        "ea8cfde3"
+      ]
+    },
+    {
+      "questionId": "dc439ea3",
+      "questionType": "single-session-assistant",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 159,
+      "retrievedSessionIds": [
+        "answer_ultrachat_459954",
+        "ultrachat_109170",
+        "65f3c006_1",
+        "ebb84f5b",
+        "e843644c_2",
+        "2442d5b9",
+        "ultrachat_469147",
+        "0948f8c8",
+        "0ed19210_1",
+        "c3b3abf3_3"
+      ]
+    },
+    {
+      "questionId": "18dcd5a5",
+      "questionType": "single-session-assistant",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 130,
+      "retrievedSessionIds": [
+        "answer_sharegpt_hn3IS1q_0",
+        "788d8953",
+        "dcb9a2d9",
+        "sharegpt_GrgEMkb_0",
+        "sharegpt_elpg5Og_0",
+        "1b61e302",
+        "c7f6643e_2",
+        "d8454317_7",
+        "sharegpt_pRZ3ui0_69",
+        "sharegpt_9HorPhY_0"
+      ]
+    },
+    {
+      "questionId": "488d3006",
+      "questionType": "single-session-assistant",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 136,
+      "retrievedSessionIds": [
+        "answer_ultrachat_275993",
+        "8d9979ae_4",
+        "4576a18a",
+        "33ebed4a",
+        "ceae4c32_1",
+        "dd81b163_1",
+        "6d9644c7",
+        "sharegpt_mFa5dxA_11",
+        "61d3fec4_1",
+        "7c97ba66_1"
+      ]
+    },
+    {
+      "questionId": "58470ed2",
+      "questionType": "single-session-assistant",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 122,
+      "retrievedSessionIds": [
+        "answer_sharegpt_U4oCSfU_7",
+        "aab71f36_2",
+        "d00ba6d1_2",
+        "sharegpt_WyLu0ye_0",
+        "4c9b5760_2",
+        "81d041a4",
+        "385ad31d",
+        "874e88e8_2",
+        "740a4575_1",
+        "9af4e346_2"
+      ]
+    },
+    {
+      "questionId": "8cf51dda",
+      "questionType": "single-session-assistant",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 105,
+      "retrievedSessionIds": [
+        "answer_sharegpt_HFMn2ZX_0",
+        "sharegpt_pRBsKdE_0",
+        "ultrachat_35550",
+        "sharegpt_3PxcmyO_0",
+        "caa38de4_3",
+        "sharegpt_ySGu6N8_0",
+        "sharegpt_lTQhT7P_0",
+        "57c02029",
+        "sharegpt_xni9yYO_6",
+        "78d28576_2"
+      ]
+    },
+    {
+      "questionId": "1d4da289",
+      "questionType": "single-session-assistant",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 112,
+      "retrievedSessionIds": [
+        "answer_ultrachat_348449",
+        "sharegpt_JlSnb71_23",
+        "8b533e31",
+        "ultrachat_435543",
+        "sharegpt_FUDxi60_141",
+        "ultrachat_105085",
+        "ultrachat_162975",
+        "sharegpt_IJ9ivDN_0",
+        "sharegpt_4fpH46q_0",
+        "af04776d"
+      ]
+    },
+    {
+      "questionId": "8464fc84",
+      "questionType": "single-session-assistant",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 125,
+      "retrievedSessionIds": [
+        "answer_ultrachat_467053",
+        "96cc00f5_1",
+        "sharegpt_wXqtiUe_0",
+        "c7f7949e_5",
+        "159dfe2f_4",
+        "dc6bb319_1",
+        "791259d4_3",
+        "7b997849_2",
+        "da49df03",
+        "ultrachat_344784"
+      ]
+    },
+    {
+      "questionId": "e47becba",
+      "questionType": "single-session-user",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 97,
+      "retrievedSessionIds": [
+        "ea80f588_2",
+        "ultrachat_398618",
+        "sharegpt_2o1zvbh_11",
+        "11fdf15d",
+        "02348c23_2",
+        "sharegpt_lZ1MDfW_37",
+        "4934b2d7_1",
+        "sharegpt_Hs6KrZd_0",
+        "sharegpt_Imn1sqe_11"
+      ]
+    },
+    {
+      "questionId": "118b2229",
+      "questionType": "single-session-user",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 104,
+      "retrievedSessionIds": [
+        "4d2c2c88_1",
+        "4524c250_2",
+        "855f5969_1",
+        "ultrachat_143028",
+        "cad8c843",
+        "fd1eda9d",
+        "db055bfa",
+        "5571a13c_2",
+        "889d3eef_1",
+        "db1aefb6_2"
+      ]
+    },
+    {
+      "questionId": "51a45a95",
+      "questionType": "single-session-user",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 136,
+      "retrievedSessionIds": [
+        "answer_d61669c7",
+        "77b11254_2",
+        "ffaaf77a_1",
+        "cca30919",
+        "1b3e086b",
+        "f591e9e3",
+        "353d3c6d_1",
+        "cc86f834",
+        "33dff20c_5",
+        "b80479a2_2"
+      ]
+    },
+    {
+      "questionId": "58bf7951",
+      "questionType": "single-session-user",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 104,
+      "retrievedSessionIds": [
+        "469755a9",
+        "answer_355c48bb",
+        "6daf62c4_1",
+        "e55f8e0e",
+        "a35811eb_1",
+        "8f951351_1",
+        "4019a91c_3",
+        "ae6edf07_2",
+        "058f17e5_3",
+        "02949196"
+      ]
+    },
+    {
+      "questionId": "1e043500",
+      "questionType": "single-session-user",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 119,
+      "retrievedSessionIds": [
+        "e3b16a36_1",
+        "2bfea7af",
+        "bd4110bc",
+        "b41772ff_2",
+        "6be2f065_2",
+        "92824321_2",
+        "2345468a",
+        "answer_3e012175",
+        "a53c7542_1",
+        "31403c51"
+      ]
+    },
+    {
+      "questionId": "c5e8278d",
+      "questionType": "single-session-user",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 111,
+      "retrievedSessionIds": [
+        "answer_f6168136",
+        "sharegpt_E6mafmR_0",
+        "sharegpt_ixhnAlG_0",
+        "f8e8c0a0_1",
+        "0050d381_2",
+        "876f4a57_2",
+        "3e37f67d_2",
+        "sharegpt_JXpIEYh_34",
+        "679f71d3",
+        "sharegpt_ObWIRfl_0"
+      ]
+    },
+    {
+      "questionId": "6ade9755",
+      "questionType": "single-session-user",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 106,
+      "retrievedSessionIds": [
+        "b8f3481c_1",
+        "answer_9398da02",
+        "dbefb778_2",
+        "4f23a396_2",
+        "88a7faa7_1",
+        "a21f3697_3",
+        "4b1c43cc",
+        "1a47bbbe_1",
+        "ultrachat_296782",
+        "b2d93a2e_1"
+      ]
+    },
+    {
+      "questionId": "6f9b354f",
+      "questionType": "single-session-user",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 129,
+      "retrievedSessionIds": [
+        "7dd3e067",
+        "f508f11f_1",
+        "cd6be104_3",
+        "answer_feb5200f",
+        "793382f9_2",
+        "9393001b_1",
+        "8858d9dc_1",
+        "fc69fd44_7",
+        "sharegpt_aMuSJDQ_0",
+        "99e0fd9f_2"
+      ]
+    },
+    {
+      "questionId": "58ef2f1c",
+      "questionType": "single-session-user",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 116,
+      "retrievedSessionIds": [
+        "1ce5d0fb_1",
+        "answer_59547700",
+        "cbf8c858",
+        "ultrachat_88473",
+        "0568ee76",
+        "6ff841fa_2",
+        "ultrachat_137085",
+        "251bd037",
+        "ultrachat_16387",
+        "710f4e21_1"
+      ]
+    },
+    {
+      "questionId": "f8c5f88b",
+      "questionType": "single-session-user",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 122,
+      "retrievedSessionIds": [
+        "answer_c3567066",
+        "ultrachat_270979",
+        "c6d55c42_1",
+        "sharegpt_2BSXlAr_0",
+        "d0cdfddb_1",
+        "ecde4d11",
+        "04d84aa8_3",
+        "c04c626c_1",
+        "f58c36b8_1",
+        "98520377_1"
+      ]
+    },
+    {
+      "questionId": "5d3d2817",
+      "questionType": "single-session-user",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 122,
+      "retrievedSessionIds": [
+        "sharegpt_htSCqmh_171",
+        "6cc835bd",
+        "1bfd5a8b_2",
+        "a90fc282_3",
+        "sharegpt_xOzzaof_0",
+        "sharegpt_1X61wv2_2",
+        "ultrachat_269128",
+        "ultrachat_518065",
+        "340a1c3d",
+        "ultrachat_96694"
+      ]
+    },
+    {
+      "questionId": "7527f7e2",
+      "questionType": "single-session-user",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 113,
+      "retrievedSessionIds": [
+        "8d424788_1",
+        "answer_7cb94507",
+        "939f9816_4",
+        "124d0dbf_1",
+        "5fe4d2ee_1",
+        "95578ea8_4",
+        "a3723e76",
+        "8953c8c8_3",
+        "8b27cc61_3",
+        "sharegpt_Nlk1nK5_5"
+      ]
+    },
+    {
+      "questionId": "c960da58",
+      "questionType": "single-session-user",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 119,
+      "retrievedSessionIds": [
+        "9b90460f_3",
+        "a21c4257",
+        "answer_e05e4612",
+        "ultrachat_345686",
+        "c874038f",
+        "debc34d7_1",
+        "20cdce73_2",
+        "ultrachat_120931",
+        "eac2b7de_1",
+        "33cc20c8"
+      ]
+    },
+    {
+      "questionId": "3b6f954b",
+      "questionType": "single-session-user",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 102,
+      "retrievedSessionIds": [
+        "af4d4ecd_9",
+        "01d5c897_1",
+        "1bfd5a8b_1",
+        "b5b84627_1",
+        "01d5c897_2",
+        "7093d898_5",
+        "f7e682c3_3",
+        "ultrachat_459085",
+        "sharegpt_uDUuobo_0",
+        "d709557b_1"
+      ]
+    },
+    {
+      "questionId": "726462e0",
+      "questionType": "single-session-user",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 114,
+      "retrievedSessionIds": [
+        "25f85a28_2",
+        "c04c626c_2",
+        "e900ff31_2",
+        "9b45e884",
+        "9848a1e3_2",
+        "sharegpt_yyeh5GA_0",
+        "3d9998e8",
+        "5820bc83_2",
+        "bb4fec39",
+        "aac45fbb_2"
+      ]
+    },
+    {
+      "questionId": "94f70d80",
+      "questionType": "single-session-user",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 148,
+      "retrievedSessionIds": [
+        "c6bb96ce_7",
+        "answer_c63c0458",
+        "7411255c",
+        "16606e39_1",
+        "ea25e7ef",
+        "b953feab",
+        "sharegpt_ZgJh2RI_0",
+        "35955958_2",
+        "cd6be104_1",
+        "fa7ed7e6"
+      ]
+    },
+    {
+      "questionId": "66f24dbb",
+      "questionType": "single-session-user",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 107,
+      "retrievedSessionIds": [
+        "4c177c66_1",
+        "answer_fea2e4d3",
+        "99a3626a",
+        "737f3685_2",
+        "6d85e5b5_2",
+        "47d6283b_2",
+        "05b84f71_5",
+        "496c38d5",
+        "f0bfa5f0_4",
+        "4464626e_4"
+      ]
+    },
+    {
+      "questionId": "ad7109d1",
+      "questionType": "single-session-user",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 109,
+      "retrievedSessionIds": [
+        "e85e0eaf_2",
+        "ultrachat_7683",
+        "af4bb277_3",
+        "eb5c65e2_1",
+        "ultrachat_178508",
+        "73672837_3",
+        "0944933f_2",
+        "c214e8ad",
+        "337cbfc8_2",
+        "b4858e9f_2"
+      ]
+    },
+    {
+      "questionId": "af8d2e46",
+      "questionType": "single-session-user",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 168,
+      "retrievedSessionIds": [
+        "answer_82a04f59",
+        "5150a4e9_1",
+        "ultrachat_140979",
+        "b4f63a70_1",
+        "f27e27f9_3",
+        "a0aa5035",
+        "689b46e2_4",
+        "a410bab2_2",
+        "2d1ed2ff",
+        "e8f22b15"
+      ]
+    },
+    {
+      "questionId": "dccbc061",
+      "questionType": "single-session-user",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 116,
+      "retrievedSessionIds": [
+        "answer_8f276838",
+        "8dd540f8_2",
+        "166bc9aa_1",
+        "ultrachat_326347",
+        "e552e1f9_1",
+        "sharegpt_HrxBbBK_6",
+        "ultrachat_490560",
+        "ultrachat_140853",
+        "sharegpt_Dcshjlv_33",
+        "451ecb23_3"
+      ]
+    },
+    {
+      "questionId": "d3ab962e",
+      "questionType": "multi-session",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 132,
+      "retrievedSessionIds": [
+        "d2fee04d",
+        "b807492f_1",
+        "d82e4af9_2",
+        "20fa75e8_6",
+        "3de0912a_2",
+        "answer_5237bb0b_2",
+        "329f447f",
+        "7b997849_3",
+        "ef75f65d",
+        "2a255082_1"
+      ]
+    },
+    {
+      "questionId": "2311e44b",
+      "questionType": "multi-session",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 149,
+      "retrievedSessionIds": [
+        "answer_bf633415_2",
+        "answer_bf633415_1",
+        "5e3bb940_1",
+        "fd6bf77a",
+        "43c487f2_2",
+        "0de92c3f_2",
+        "c37d1365_2",
+        "e30c4a7b_1",
+        "a05cd79f_1",
+        "sharegpt_V2PULWC_13"
+      ]
+    },
+    {
+      "questionId": "cc06de0d",
+      "questionType": "multi-session",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 143,
+      "retrievedSessionIds": [
+        "answer_4fb01417_1",
+        "answer_4fb01417_2",
+        "f7412b40",
+        "808f1b35_1",
+        "4f2c8fc5_5",
+        "ea20d7f4",
+        "388c5534_3",
+        "ultrachat_382110",
+        "ultrachat_472754",
+        "ultrachat_390788"
+      ]
+    },
+    {
+      "questionId": "a11281a2",
+      "questionType": "multi-session",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 150,
+      "retrievedSessionIds": [
+        "answer_c69ee1f9_2",
+        "answer_c69ee1f9_1",
+        "184efb91_4",
+        "ultrachat_455890",
+        "1c0921ee_2",
+        "sharegpt_tBsksq5_0",
+        "0e8ba03b_1",
+        "ae15e8b6_1",
+        "sharegpt_tyCeE5o_0",
+        "14b8bfd1_1"
+      ]
+    },
+    {
+      "questionId": "4f54b7c9",
+      "questionType": "multi-session",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 116,
+      "retrievedSessionIds": [
+        "answer_50940cb7_2",
+        "answer_50940cb7_1",
+        "0125f748_2",
+        "sharegpt_F9XZH2H_0",
+        "26f4c06c_2",
+        "d4439279_2",
+        "de9f265f",
+        "40444930_1",
+        "312bf939",
+        "f238dd31_2"
+      ]
+    },
+    {
+      "questionId": "85fa3a3f",
+      "questionType": "multi-session",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 115,
+      "retrievedSessionIds": [
+        "answer_dcb18b9b_2",
+        "answer_dcb18b9b_1",
+        "c04c626c_1",
+        "953aaad5_4",
+        "sharegpt_9EM9xb8_120",
+        "04f56644_2",
+        "fb793c87_2",
+        "ultrachat_469456",
+        "2f919734",
+        "de4536d6_1"
+      ]
+    },
+    {
+      "questionId": "9aaed6a3",
+      "questionType": "multi-session",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 118,
+      "retrievedSessionIds": [
+        "answer_353d3c6d_1",
+        "answer_353d3c6d_2",
+        "990f3ef9_7",
+        "4925dffe_1",
+        "164bd5a4",
+        "4f3b36d4_7",
+        "f6fc674e",
+        "9530353d_3",
+        "0382dbfe_1",
+        "a34ef7ed"
+      ]
+    },
+    {
+      "questionId": "1f2b8d4f",
+      "questionType": "multi-session",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 104,
+      "retrievedSessionIds": [
+        "answer_d8454588_2",
+        "answer_d8454588_1",
+        "ecb949fb_1",
+        "9752e18d",
+        "20a5c39b_1",
+        "4cac433c_1",
+        "38bbc2b7_1",
+        "064e1984_1",
+        "6eb1f32d_1",
+        "f2565b3b_1"
+      ]
+    },
+    {
+      "questionId": "e6041065",
+      "questionType": "multi-session",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 104,
+      "retrievedSessionIds": [
+        "answer_4eb6d671_2",
+        "answer_4eb6d671_1",
+        "b909542d_1",
+        "323609c6_2",
+        "b78760f8_1",
+        "a47fae3e",
+        "a041cdd4_2",
+        "d471d03e_2",
+        "sharegpt_F1pXfP0_0",
+        "4b1af06f_2"
+      ]
+    },
+    {
+      "questionId": "51c32626",
+      "questionType": "multi-session",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 123,
+      "retrievedSessionIds": [
+        "answer_58820c75_2",
+        "answer_58820c75_1",
+        "sharegpt_hKWIYBm_27",
+        "03af475b",
+        "ultrachat_13639",
+        "c578da1f_2",
+        "sharegpt_AFnuAMw_0",
+        "sharegpt_pBVh40k_0",
+        "sharegpt_GPNLudw_0",
+        "ultrachat_94211"
+      ]
+    },
+    {
+      "questionId": "d905b33f",
+      "questionType": "multi-session",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 102,
+      "retrievedSessionIds": [
+        "3bf86e91_2",
+        "71027306_2",
+        "sharegpt_9XjW6oS_0",
+        "71c01ce7",
+        "16606e39_3",
+        "ultrachat_475108",
+        "a7403b3d_3",
+        "ultrachat_254669",
+        "sharegpt_MjIo9KY_0",
+        "answer_85a77c48_2"
+      ]
+    },
+    {
+      "questionId": "7405e8b1",
+      "questionType": "multi-session",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 137,
+      "retrievedSessionIds": [
+        "answer_80323f3f_1",
+        "answer_80323f3f_2",
+        "e5976c3a",
+        "ec00a866_1",
+        "5bb39ea4_2",
+        "ca6c8791",
+        "ffa51434_2",
+        "f115a3db_1",
+        "064e1984_2",
+        "sharegpt_E77DUfs_0"
+      ]
+    },
+    {
+      "questionId": "f35224e0",
+      "questionType": "multi-session",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 169,
+      "retrievedSessionIds": [
+        "answer_e9bb9500_2",
+        "12dd7681_2",
+        "answer_e9bb9500_1",
+        "77a80a64_3",
+        "92f91021_3",
+        "0d758215_1",
+        "e4bbcd5f_4",
+        "7bb01253",
+        "d81bb885",
+        "a5854a8d_4"
+      ]
+    },
+    {
+      "questionId": "6456829e",
+      "questionType": "multi-session",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 112,
+      "retrievedSessionIds": [
+        "answer_743f03a1_2",
+        "answer_743f03a1_1",
+        "ultrachat_62202",
+        "73ba8380_3",
+        "fdb18f9c",
+        "ultrachat_154025",
+        "8b156015_1",
+        "43f16b2b_2",
+        "sharegpt_RT352V5_0",
+        "ultrachat_545711"
+      ]
+    },
+    {
+      "questionId": "a4996e51",
+      "questionType": "multi-session",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 144,
+      "retrievedSessionIds": [
+        "answer_feb5f98a_1",
+        "answer_feb5f98a_2",
+        "c1928c13_1",
+        "ultrachat_349869",
+        "15a8ffb7_2",
+        "df6938a4_3",
+        "b18cbb8b_2",
+        "ad44b3e1_1",
+        "ultrachat_218669",
+        "ultrachat_370621"
+      ]
+    },
+    {
+      "questionId": "3c1045c8",
+      "questionType": "multi-session",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 111,
+      "retrievedSessionIds": [
+        "answer_c8cc60d6_2",
+        "sharegpt_XnHVn5U_0",
+        "sharegpt_8kJbty4_13",
+        "sharegpt_zs9nI2N_0",
+        "ultrachat_61930",
+        "sharegpt_8daPTeJ_0",
+        "3919227f",
+        "ultrachat_47204",
+        "sharegpt_PEr0L5a_0",
+        "ultrachat_7101"
+      ]
+    },
+    {
+      "questionId": "60036106",
+      "questionType": "multi-session",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 154,
+      "retrievedSessionIds": [
+        "ultrachat_560948",
+        "answer_e552e1f9_2",
+        "2113c72d_3",
+        "623ea729_1",
+        "efaa18d1_1",
+        "ultrachat_142154",
+        "ultrachat_417834",
+        "ultrachat_375087",
+        "ultrachat_243479",
+        "c07ae000_1"
+      ]
+    },
+    {
+      "questionId": "681a1674",
+      "questionType": "multi-session",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 110,
+      "retrievedSessionIds": [
+        "answer_3be95d43_2",
+        "answer_3be95d43_1",
+        "746d0c00_1",
+        "827895b2",
+        "5b4d2438_4",
+        "ultrachat_122921",
+        "8c63238e",
+        "1fc5074c_2",
+        "cb289226_1",
+        "67a8ef5f"
+      ]
+    },
+    {
+      "questionId": "e25c3b8d",
+      "questionType": "multi-session",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 143,
+      "retrievedSessionIds": [
+        "answer_6702277b_2",
+        "20a5c39b_3",
+        "answer_6702277b_1",
+        "38bbc2b7_1",
+        "661e2cf8_4",
+        "27e2f320_2",
+        "eb3eb62b_2",
+        "41f8fac1_1",
+        "f20e72e4_1",
+        "4662d8ba_1"
+      ]
+    },
+    {
+      "questionId": "4adc0475",
+      "questionType": "multi-session",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 111,
+      "retrievedSessionIds": [
+        "8cb8d82d_2",
+        "answer_6efce493_2",
+        "ultrachat_212927",
+        "sharegpt_cd5KlS1_0",
+        "sharegpt_bph7DTk_7",
+        "ultrachat_268434",
+        "ultrachat_165628",
+        "ultrachat_338030",
+        "be1fa010",
+        "ultrachat_447227"
+      ]
+    },
+    {
+      "questionId": "6a1eabeb",
+      "questionType": "knowledge-update",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 134,
+      "retrievedSessionIds": [
+        "answer_a25d4a91_2",
+        "2aac543b_1",
+        "2ffdd1aa_1",
+        "b8bc1464_2",
+        "71d8fee7_1",
+        "answer_a25d4a91_1",
+        "0254514e_1",
+        "0f4f8adc_2",
+        "2f8eacad_6",
+        "ultrachat_395671"
+      ]
+    },
+    {
+      "questionId": "6aeb4375",
+      "questionType": "knowledge-update",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 114,
+      "retrievedSessionIds": [
+        "answer_3f9693b7_2",
+        "answer_3f9693b7_1",
+        "5fc01b3e",
+        "728deb4d_2",
+        "abb76299",
+        "sharegpt_cE8SE1Q_0",
+        "95268e7a",
+        "sharegpt_YP2Ynd9_0",
+        "84a9826e_2",
+        "e250791e_1"
+      ]
+    },
+    {
+      "questionId": "830ce83f",
+      "questionType": "knowledge-update",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 135,
+      "retrievedSessionIds": [
+        "19c24c11",
+        "sharegpt_4tqCoYJ_13",
+        "e760dc71_2",
+        "answer_0b1a0942_2",
+        "answer_0b1a0942_1",
+        "60bb8902_1",
+        "20c1d9fd",
+        "bf00639c",
+        "2c185a2b_2",
+        "c00077f5_1"
+      ]
+    },
+    {
+      "questionId": "852ce960",
+      "questionType": "knowledge-update",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 113,
+      "retrievedSessionIds": [
+        "answer_3a6f1e82_2",
+        "answer_3a6f1e82_1",
+        "97f6df82",
+        "ultrachat_234997",
+        "1a73cecb_1",
+        "b3642bd9_2",
+        "e8e46885_3",
+        "4c8afa9c_2",
+        "51c89181_2",
+        "sharegpt_vvCtAZS_25"
+      ]
+    },
+    {
+      "questionId": "945e3d21",
+      "questionType": "knowledge-update",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 170,
+      "retrievedSessionIds": [
+        "ultrachat_456377",
+        "b691722f_2",
+        "ultrachat_486927",
+        "ultrachat_69348",
+        "07b94dbf_1",
+        "ultrachat_346290",
+        "ad22ea27_2",
+        "answer_6a4f8626_2",
+        "ultrachat_54728",
+        "ultrachat_78286"
+      ]
+    },
+    {
+      "questionId": "d7c942c3",
+      "questionType": "knowledge-update",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 133,
+      "retrievedSessionIds": [
+        "87317e05_1",
+        "d6f2cbe7_2",
+        "answer_eecb10d9_1",
+        "04616813_1",
+        "92841d03_1",
+        "0bd59f15_1",
+        "3635d48b",
+        "7285299a_6",
+        "5d70c707",
+        "87252d80_5"
+      ]
+    },
+    {
+      "questionId": "71315a70",
+      "questionType": "knowledge-update",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 105,
+      "retrievedSessionIds": [
+        "answer_c44b9df4_2",
+        "0d4f7583_1",
+        "sharegpt_tAhc0m5_73",
+        "a63f1158",
+        "2c543c87",
+        "answer_c44b9df4_1",
+        "6405fd24_2",
+        "6e26f6a3_2",
+        "ba32d3ed",
+        "4eefab17"
+      ]
+    },
+    {
+      "questionId": "89941a93",
+      "questionType": "knowledge-update",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 124,
+      "retrievedSessionIds": [
+        "answer_e1403127_2",
+        "answer_e1403127_1",
+        "5ca120a0_2",
+        "0f0f9d80_1",
+        "e8212ed9",
+        "11e9d591_1",
+        "e43c094e_1",
+        "78e40ca2_3",
+        "3275acf9",
+        "2fa50779_2"
+      ]
+    },
+    {
+      "questionId": "ce6d2d27",
+      "questionType": "knowledge-update",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 110,
+      "retrievedSessionIds": [
+        "answer_73540165_2",
+        "f84dd28e_1",
+        "answer_73540165_1",
+        "08693f68_2",
+        "3cb41ab8_4",
+        "0c636f88_4",
+        "1570e84d",
+        "85f19a30_1",
+        "9ff53e00_1",
+        "e6e4fd83_3"
+      ]
+    },
+    {
+      "questionId": "9ea5eabc",
+      "questionType": "knowledge-update",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 103,
+      "retrievedSessionIds": [
+        "answer_02e66dec_2",
+        "c9ca80c0_1",
+        "answer_02e66dec_1",
+        "ff5e0db0_3",
+        "9f12daa1_2",
+        "ultrachat_555610",
+        "sharegpt_YBkX9I1_9",
+        "8a0eed76_2",
+        "78634fe8_1",
+        "d8a1af6b_1"
+      ]
+    },
+    {
+      "questionId": "07741c44",
+      "questionType": "knowledge-update",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 136,
+      "retrievedSessionIds": [
+        "answer_7e9ad7b4_2",
+        "answer_7e9ad7b4_1",
+        "57c0261f",
+        "d5033342",
+        "21821a49_1",
+        "96cc00f5_2",
+        "fdf7e3e7",
+        "b73a4d04_2",
+        "b35610f4_2",
+        "5d4bfa9d"
+      ]
+    },
+    {
+      "questionId": "a1eacc2a",
+      "questionType": "knowledge-update",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 109,
+      "retrievedSessionIds": [
+        "answer_0eb23770_1",
+        "895b4545_1",
+        "b32b1486_2",
+        "answer_0eb23770_2",
+        "b28990c8_7",
+        "sharegpt_4FCMpJR_0",
+        "2fd28490_2",
+        "c0dc0a1f_1",
+        "14940349_1",
+        "sharegpt_4qCDHY4_17"
+      ]
+    },
+    {
+      "questionId": "184da446",
+      "questionType": "knowledge-update",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 172,
+      "retrievedSessionIds": [
+        "answer_e2f4f947_2",
+        "answer_e2f4f947_1",
+        "7e8368ee",
+        "7dbaf005_1",
+        "sharegpt_Q05F5WA_23",
+        "7c338712_1",
+        "sharegpt_27Bi2fC_0",
+        "sharegpt_CUs8LR4_11",
+        "ultrachat_295003",
+        "591c5a4c_2"
+      ]
+    },
+    {
+      "questionId": "031748ae",
+      "questionType": "knowledge-update",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 120,
+      "retrievedSessionIds": [
+        "114c1fb7_2",
+        "answer_8748f791_1",
+        "answer_8748f791_2",
+        "d328d7b0",
+        "sharegpt_vvRyknD_0",
+        "109e07e8_1",
+        "1a693999_3",
+        "sharegpt_FZMWJF4_0",
+        "09b77f63_1",
+        "8cfdffb9"
+      ]
+    },
+    {
+      "questionId": "4d6b87c8",
+      "questionType": "knowledge-update",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 149,
+      "retrievedSessionIds": [
+        "d4b935bf",
+        "answer_766ab8da_2",
+        "answer_766ab8da_1",
+        "a13abca5_2",
+        "81e3e296_1",
+        "ultrachat_294687",
+        "a245a0df_1",
+        "sharegpt_JeJe8gZ_0",
+        "ca5f0505",
+        "sharegpt_V05SQJf_0"
+      ]
+    },
+    {
+      "questionId": "0f05491a",
+      "questionType": "knowledge-update",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 140,
+      "retrievedSessionIds": [
+        "answer_d6d2eba8_1",
+        "answer_d6d2eba8_2",
+        "0a24e95e",
+        "7d8399f3",
+        "ultrachat_403744",
+        "caded929",
+        "sharegpt_SHUmfSm_0",
+        "2a0c336c",
+        "ffde9da9_2",
+        "sharegpt_Yuw2LhQ_4"
+      ]
+    },
+    {
+      "questionId": "08e075c7",
+      "questionType": "knowledge-update",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 126,
+      "retrievedSessionIds": [
+        "ea6f484c",
+        "answer_cdbe2250_1",
+        "c488021c",
+        "answer_cdbe2250_2",
+        "989105c7_1",
+        "b2ec709f_2",
+        "33c251f0_2",
+        "7f4cd11e_1",
+        "22aa7cca_1",
+        "sharegpt_1M6haLR_2"
+      ]
+    },
+    {
+      "questionId": "f9e8c073",
+      "questionType": "knowledge-update",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 136,
+      "retrievedSessionIds": [
+        "answer_b191df5b_1",
+        "283e5c7e_1",
+        "8e1d7e27_2",
+        "52d46b4a_1",
+        "7fa3c60f_2",
+        "f4dfe960_2",
+        "sharegpt_uachDoP_25",
+        "sharegpt_3D3oQC0_297",
+        "39911f94",
+        "51cc125b"
+      ]
+    },
+    {
+      "questionId": "41698283",
+      "questionType": "knowledge-update",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 116,
+      "retrievedSessionIds": [
+        "answer_c7ddc051_1",
+        "answer_c7ddc051_2",
+        "79326902_2",
+        "16684718_1",
+        "5c6a5b7c_3",
+        "a6f959e9",
+        "33baaaab_1",
+        "9f052dd3",
+        "cfd21744_1",
+        "4632c2c6_1"
+      ]
+    },
+    {
+      "questionId": "2698e78f",
+      "questionType": "knowledge-update",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 120,
+      "retrievedSessionIds": [
+        "answer_9282283d_2",
+        "d84522f5_2",
+        "answer_9282283d_1",
+        "e2b2d15f_1",
+        "9afa349d_2",
+        "e9fb10e7_2",
+        "sharegpt_ki9IVDq_6",
+        "dcbd175f_2",
+        "f238edb0_2",
+        "sharegpt_kkHk0kO_5"
+      ]
+    },
+    {
+      "questionId": "gpt4_59149c77",
+      "questionType": "temporal-reasoning",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 147,
+      "retrievedSessionIds": [
+        "00696850",
+        "answer_d00ba6d0_2",
+        "3b5884c7_2",
+        "f3d2f310",
+        "28338a15",
+        "8fe232bc_1",
+        "answer_d00ba6d0_1",
+        "ultrachat_358666",
+        "ultrachat_356402",
+        "10771408_2"
+      ]
+    },
+    {
+      "questionId": "gpt4_f49edff3",
+      "questionType": "temporal-reasoning",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 109,
+      "retrievedSessionIds": [
+        "63daca23",
+        "ddaa5a15_1",
+        "answer_3e9fce53_2",
+        "answer_3e9fce53_3",
+        "answer_3e9fce53_1",
+        "ee77c662",
+        "f8e9d4fa",
+        "6081eef8",
+        "99fe0021_2",
+        "a90fc282_1"
+      ]
+    },
+    {
+      "questionId": "71017276",
+      "questionType": "temporal-reasoning",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 112,
+      "retrievedSessionIds": [
+        "answer_0b4a8adc_1",
+        "acda6a4e_2",
+        "5b4f00d1_3",
+        "b5241470",
+        "736648a5",
+        "a3edf982_1",
+        "23c0f73a_2",
+        "sharegpt_5clkQjb_16",
+        "4925dffe_1",
+        "779a72eb"
+      ]
+    },
+    {
+      "questionId": "b46e15ed",
+      "questionType": "temporal-reasoning",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 125,
+      "retrievedSessionIds": [
+        "ultrachat_413591",
+        "ecb24dd8_1",
+        "9a67248f_1",
+        "sharegpt_n4YuUHl_29",
+        "0de045b3",
+        "answer_4bfcc250_3",
+        "b6bc5b09_2",
+        "sharegpt_d1Rh99l_63",
+        "ac0648d4"
+      ]
+    },
+    {
+      "questionId": "gpt4_fa19884c",
+      "questionType": "temporal-reasoning",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 150,
+      "retrievedSessionIds": [
+        "answer_ff201786_2",
+        "a57e456d",
+        "ultrachat_406000",
+        "answer_ff201786_1",
+        "4158a3bd",
+        "f6c7f510_2",
+        "dacb6118_2",
+        "507dbf23_3",
+        "ultrachat_267219",
+        "73672837_2"
+      ]
+    },
+    {
+      "questionId": "0bc8ad92",
+      "questionType": "temporal-reasoning",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 136,
+      "retrievedSessionIds": [
+        "answer_f4ea84fb_3",
+        "ultrachat_160361",
+        "de6b2df4_2",
+        "0df54428_2",
+        "ultrachat_548654",
+        "d3a3f421_1",
+        "9bd36386",
+        "ultrachat_431091",
+        "sharegpt_m3Ssicm_0"
+      ]
+    },
+    {
+      "questionId": "af082822",
+      "questionType": "temporal-reasoning",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 116,
+      "retrievedSessionIds": [
+        "6e4930a9_2",
+        "answer_b51b6115_1",
+        "ultrachat_90111",
+        "0320f558_4",
+        "41501ed1_2",
+        "3db1dab7_1",
+        "407031a9_1",
+        "95ce0e21_1",
+        "2cc12bbe",
+        "f1df385d_1"
+      ]
+    },
+    {
+      "questionId": "gpt4_4929293a",
+      "questionType": "temporal-reasoning",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 166,
+      "retrievedSessionIds": [
+        "answer_add9b012_2",
+        "ultrachat_323709",
+        "58ae7c4f_3",
+        "answer_add9b012_1",
+        "04c33462_2",
+        "da49df03",
+        "07ebc271",
+        "80e31a76_2",
+        "f785c341_2",
+        "70764af1_3"
+      ]
+    },
+    {
+      "questionId": "gpt4_b5700ca9",
+      "questionType": "temporal-reasoning",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 126,
+      "retrievedSessionIds": [
+        "b369d8e1",
+        "answer_a17423e7_1",
+        "6ae3fa2a_1",
+        "sharegpt_yzvfh7D_7",
+        "cc635a92_3",
+        "443473c9_1",
+        "ultrachat_292416",
+        "2636f24e",
+        "c98b3349_3",
+        "3c9340fe_1"
+      ]
+    },
+    {
+      "questionId": "9a707b81",
+      "questionType": "temporal-reasoning",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 159,
+      "retrievedSessionIds": [
+        "answer_dba89487_2",
+        "answer_dba89487_1",
+        "93aff0d7_2",
+        "683fdb17",
+        "c1e681e7_2",
+        "sharegpt_hcaZN94_433",
+        "bb5c7d2c",
+        "sharegpt_IHSNXY4_27",
+        "0d352a32",
+        "e32f5666_3"
+      ]
+    },
+    {
+      "questionId": "gpt4_1d4ab0c9",
+      "questionType": "temporal-reasoning",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 138,
+      "retrievedSessionIds": [
+        "answer_febde667_1",
+        "answer_febde667_2",
+        "aa5e6fea_2",
+        "a59a9a13",
+        "b3642bd9_2",
+        "a6696bdb",
+        "0a00a4ca_1",
+        "55e17604",
+        "499652a0_1",
+        "715176f5_1"
+      ]
+    },
+    {
+      "questionId": "gpt4_e072b769",
+      "questionType": "temporal-reasoning",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 118,
+      "retrievedSessionIds": [
+        "answer_c19bd2bf_1",
+        "82284791_1",
+        "41bf7f68_1",
+        "77b11254_2",
+        "c04c626c_2",
+        "3696e61d",
+        "413b57cb_2",
+        "128f4e4d_3",
+        "a0fcf806",
+        "d4b935bf"
+      ]
+    },
+    {
+      "questionId": "0db4c65d",
+      "questionType": "temporal-reasoning",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 137,
+      "retrievedSessionIds": [
+        "answer_b9e32ff8_1",
+        "answer_b9e32ff8_2",
+        "e9ad5914_1",
+        "7db28e68_2",
+        "sharegpt_yMwEvl7_87",
+        "sharegpt_Z2cVhf4_0",
+        "9071ba70_1",
+        "8e3b479f_2",
+        "ultrachat_48545",
+        "ultrachat_513385"
+      ]
+    },
+    {
+      "questionId": "gpt4_1d80365e",
+      "questionType": "temporal-reasoning",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 156,
+      "retrievedSessionIds": [
+        "answer_661b711f_1",
+        "answer_661b711f_2",
+        "5c0574b1",
+        "4b72fe4c_2",
+        "1450ffad",
+        "d1b9993e_2",
+        "sharegpt_KjF70Iy_19",
+        "ultrachat_528219",
+        "2357de36_1",
+        "c592e82c_2"
+      ]
+    },
+    {
+      "questionId": "gpt4_7f6b06db",
+      "questionType": "temporal-reasoning",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 120,
+      "retrievedSessionIds": [
+        "fe05973d_2",
+        "a554ed79_3",
+        "9bdbfc62_1",
+        "e10a3b04",
+        "3e6b6802_3",
+        "60fa773f",
+        "70a19efa_2",
+        "1b576f6e_1",
+        "fac07b8d_2",
+        "ce919391_3"
+      ]
+    },
+    {
+      "questionId": "gpt4_6dc9b45b",
+      "questionType": "temporal-reasoning",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 117,
+      "retrievedSessionIds": [
+        "ultrachat_460905",
+        "ea407884",
+        "answer_c4df007f_1",
+        "1bfd5a8b_3",
+        "02f2ab8e_2",
+        "e84415e5",
+        "fdad6146",
+        "d030a870_1",
+        "a02ebc15",
+        "1ab9034c_1"
+      ]
+    },
+    {
+      "questionId": "gpt4_8279ba02",
+      "questionType": "temporal-reasoning",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 109,
+      "retrievedSessionIds": [
+        "c3437f49",
+        "answer_56521e65_1",
+        "1644e9cb",
+        "8988495b",
+        "c8b3cfff_1",
+        "84878718_1",
+        "c6d55c42_1",
+        "57bf4122_1",
+        "5209e813_2",
+        "443688cc_2"
+      ]
+    },
+    {
+      "questionId": "gpt4_18c2b244",
+      "questionType": "temporal-reasoning",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 178,
+      "retrievedSessionIds": [
+        "answer_c862f65a_2",
+        "508d552e_3",
+        "answer_c862f65a_3",
+        "answer_c862f65a_1",
+        "33dff20c_2",
+        "7dfe0b9d_2",
+        "a678d95b_2",
+        "4ced91a8",
+        "7237c430_2",
+        "5096e284_2"
+      ]
+    },
+    {
+      "questionId": "gpt4_a1b77f9c",
+      "questionType": "temporal-reasoning",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 139,
+      "retrievedSessionIds": [
+        "answer_e9ad5914_3",
+        "answer_e9ad5914_4",
+        "answer_e9ad5914_2",
+        "answer_e9ad5914_1",
+        "be6947b3",
+        "e9294522",
+        "6cc5523b",
+        "79019170_1",
+        "54507d40_2",
+        "answer_e9ad5914_5"
+      ]
+    },
+    {
+      "questionId": "gpt4_1916e0ea",
+      "questionType": "temporal-reasoning",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 124,
+      "retrievedSessionIds": [
+        "answer_447052a5_1",
+        "sharegpt_3pqj8xS_0",
+        "answer_447052a5_2",
+        "9db30f1c_3",
+        "8b4298a2",
+        "91d847c1_6",
+        "a21a9578",
+        "e5d1998c",
+        "98150b2c",
+        "99b638af"
+      ]
+    },
+    {
+      "questionId": "8a2466db",
+      "questionType": "single-session-preference",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 145,
+      "retrievedSessionIds": [
+        "answer_edb03329",
+        "e8df5350",
+        "68d79d00",
+        "ea28bb75",
+        "9d05d897",
+        "3563c7e0",
+        "e7a6bce7",
+        "8409f0d2_3",
+        "63b51f8a_3",
+        "5cfdb3bc"
+      ]
+    },
+    {
+      "questionId": "06878be2",
+      "questionType": "single-session-preference",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 116,
+      "retrievedSessionIds": [
+        "8b8e7cf8",
+        "5d161e05_1",
+        "e5f1884d_1",
+        "f0ddc559",
+        "77f64936",
+        "7285299a_5",
+        "10466528_3",
+        "64870312",
+        "fe82a033_2",
+        "d3243518_2"
+      ]
+    },
+    {
+      "questionId": "75832dbd",
+      "questionType": "single-session-preference",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 123,
+      "retrievedSessionIds": [
+        "e7719710_2",
+        "0eb5508d",
+        "ultrachat_33545",
+        "ultrachat_222771",
+        "e5e3509c_2",
+        "ultrachat_89158",
+        "b8832e94",
+        "b1181a6f",
+        "ba301138",
+        "be218e18"
+      ]
+    },
+    {
+      "questionId": "0edc2aef",
+      "questionType": "single-session-preference",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 104,
+      "retrievedSessionIds": [
+        "69c17c14_2",
+        "a993bf57_2",
+        "ultrachat_308938",
+        "cc9dbe2c_1",
+        "answer_d586e9cd",
+        "38f11c9e_1",
+        "196a8c45_1",
+        "89266067_1",
+        "8a686592",
+        "477ccdbe"
+      ]
+    },
+    {
+      "questionId": "35a27287",
+      "questionType": "single-session-preference",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 110,
+      "retrievedSessionIds": [
+        "8f4eb210",
+        "5ca120a0_1",
+        "d3875b06_2",
+        "a60b8a4f",
+        "59a3b4be_1",
+        "fd1bbf43_1",
+        "283e5c7e_1",
+        "cbfbad95_2",
+        "b973626c_1",
+        "dd0d8f62_2"
+      ]
+    },
+    {
+      "questionId": "32260d93",
+      "questionType": "single-session-preference",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 164,
+      "retrievedSessionIds": [
+        "d683507a_2",
+        "1e29ab59",
+        "6ce88e20",
+        "bb4ee4d1",
+        "b18cbb8b_1",
+        "a3edf982_1",
+        "064d006d_1",
+        "a8c44f2d_1",
+        "a90fc282_1",
+        "ultrachat_306380"
+      ]
+    },
+    {
+      "questionId": "195a1a1b",
+      "questionType": "single-session-preference",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 109,
+      "retrievedSessionIds": [
+        "9c05acfe_1",
+        "c37123f0",
+        "e843644c_2",
+        "8f3c545c_3",
+        "9bdbfc62_1",
+        "7237c430_1",
+        "b015c3c3_1",
+        "ultrachat_125013",
+        "32449a42",
+        "ae99ca8b"
+      ]
+    },
+    {
+      "questionId": "afdc33df",
+      "questionType": "single-session-preference",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 114,
+      "retrievedSessionIds": [
+        "d6d87935_1",
+        "answer_8549e5e0",
+        "c82c18dd_1",
+        "fc44c3d2",
+        "42d9467c_2",
+        "a245a0df_3",
+        "ultrachat_408105",
+        "a6385a62",
+        "8425ea3e",
+        "b39c28c9_1"
+      ]
+    },
+    {
+      "questionId": "caf03d32",
+      "questionType": "single-session-preference",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 158,
+      "retrievedSessionIds": [
+        "answer_2fc6aabb",
+        "4079270e_3",
+        "71a471a6",
+        "715176f5_3",
+        "e85e0eaf_2",
+        "dbd61d2b_2",
+        "fce8bb8a_1",
+        "c324a5bc_2",
+        "eed7b3ac_2",
+        "eb5d5a93_2"
+      ]
+    },
+    {
+      "questionId": "54026fce",
+      "questionType": "single-session-preference",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 113,
+      "retrievedSessionIds": [
+        "answer_f7b22c66",
+        "1e058dfd_2",
+        "ultrachat_8542",
+        "f4ea84fc_3",
+        "35512d82",
+        "4a9eb139_3",
+        "ee75cdb9_3",
+        "164a3afa",
+        "ec1b557a_1",
+        "d1e0a6a8_1"
+      ]
+    },
+    {
+      "questionId": "06f04340",
+      "questionType": "single-session-preference",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 114,
+      "retrievedSessionIds": [
+        "ff67236f_2",
+        "b6bc5b09_3",
+        "ede65c84_1",
+        "bf25a889",
+        "a79e512e_3",
+        "ultrachat_40995",
+        "799d4b57",
+        "951df45e",
+        "2f51e92c_2",
+        "3d6a2b24_2"
+      ]
+    },
+    {
+      "questionId": "6b7dfb22",
+      "questionType": "single-session-preference",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 105,
+      "retrievedSessionIds": [
+        "cd6be104_1",
+        "4dd737a9_2",
+        "d1c03bd4",
+        "0e3cf96c",
+        "c6e01f68_1",
+        "ed7f9ab0_2",
+        "5cfdb591_2",
+        "55562927",
+        "5aaf223c_1",
+        "263efe64_1"
+      ]
+    },
+    {
+      "questionId": "1a1907b4",
+      "questionType": "single-session-preference",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 143,
+      "retrievedSessionIds": [
+        "answer_719502eb",
+        "2c78e0da_1",
+        "75cc894d_2",
+        "ac39df53",
+        "64b43f30_2",
+        "fae01230_2",
+        "5d6cb17c",
+        "bf7c0187_1",
+        "8cbe9f71_1",
+        "dc7b770a_2"
+      ]
+    },
+    {
+      "questionId": "09d032c9",
+      "questionType": "single-session-preference",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 154,
+      "retrievedSessionIds": [
+        "b2ff54ec_1",
+        "24b91514_2",
+        "7c7a2ed8_3",
+        "d36d11b9_1",
+        "0a1a7fbd_4",
+        "5ca35836",
+        "4662d8ba_4",
+        "ac59be1f",
+        "7d7f11d0_2",
+        "e58109ed_3"
+      ]
+    },
+    {
+      "questionId": "38146c39",
+      "questionType": "single-session-preference",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 105,
+      "retrievedSessionIds": [
+        "93ff2f73",
+        "c14dbe17",
+        "80dc42f7_1",
+        "answer_772472c8",
+        "b6f98076_1",
+        "42ffb03c",
+        "a3058382_2",
+        "c9b1c309_2",
+        "a90fc282_1",
+        "982e4634"
+      ]
+    },
+    {
+      "questionId": "d24813b1",
+      "questionType": "single-session-preference",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 123,
+      "retrievedSessionIds": [
+        "d18b9a97_2",
+        "answer_7c0ade93",
+        "75cc894d_3",
+        "fe1faff9_1",
+        "6daf62c4_1",
+        "4bfcc251_1",
+        "2c5bc8fd_3",
+        "d8cc8b5c_1",
+        "16ebc8f8_4",
+        "bcfefbae"
+      ]
+    },
+    {
+      "questionId": "57f827a0",
+      "questionType": "single-session-preference",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 130,
+      "retrievedSessionIds": [
+        "answer_1bde8d3b",
+        "89464e43",
+        "7746ba1b_2",
+        "330c05e7_2",
+        "55ca8b20_2",
+        "3db86aab_1",
+        "522d52ae_1",
+        "80215374_2",
+        "sharegpt_yRI4Lcx_70",
+        "6b8e8bb3_1"
+      ]
+    },
+    {
+      "questionId": "95228167",
+      "questionType": "single-session-preference",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 164,
+      "retrievedSessionIds": [
+        "f84b4266",
+        "ac14a1d9_3",
+        "answer_5e613445",
+        "dc9bf721_1",
+        "dcf74e9b_3",
+        "93a3629f",
+        "34487ee2",
+        "5806662d_2",
+        "2c7e0b4d_2"
+      ]
+    },
+    {
+      "questionId": "505af2f5",
+      "questionType": "single-session-preference",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 116,
+      "retrievedSessionIds": [
+        "answer_f3164f2c",
+        "d4f7a065_3",
+        "556c6eec_3",
+        "00305dd2_1",
+        "ca6c8791",
+        "901c9680",
+        "a8151fbc",
+        "f0926cd2_5",
+        "9f9b62b0",
+        "26e99766_3"
+      ]
+    },
+    {
+      "questionId": "75f70248",
+      "questionType": "single-session-preference",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 109,
+      "retrievedSessionIds": [
+        "837d3ff5_3",
+        "c839bd58_3",
+        "c839bd58_1",
+        "c69a28f0",
+        "sharegpt_sRhcMiu_0",
+        "6d52ee93_2",
+        "answer_8ee04a2e",
+        "74ef19f0_1",
+        "ultrachat_460041",
+        "sharegpt_7VNw948_6"
+      ]
+    }
+  ],
+  "notes": "Retrieval only, not QA accuracy. Abstention questions (_abs) excluded, as in the official retrieval evaluation. Session level: evidence = answer_session_ids, one item per session, first 2,000 characters embedded. Turn level: evidence = turns marked has_answer, one item per turn; questions with no such turn excluded. One fresh store per question holding only its haystack. Runs executed on one machine, possibly concurrently with other runs."
+}

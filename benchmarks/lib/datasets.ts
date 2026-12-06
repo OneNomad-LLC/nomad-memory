@@ -102,8 +102,10 @@ export async function* loadLongMemEval(variant: LmeVariant, opts: { perType?: nu
   }
 }
 
-/** The latest haystack date: "now" for relative dates in the question. */
+/** "Now" for relative dates in the question: the date it was asked, else the latest haystack date. */
 export function lmeReferenceDate(e: LmeEntry): number | undefined {
+  const asked = Date.parse(e.question_date ?? '');
+  if (Number.isFinite(asked)) return asked;
   const times = e.haystack_dates.map(d => Date.parse(d)).filter(Number.isFinite);
   return times.length > 0 ? Math.max(...times) : undefined;
 }
@@ -120,7 +122,7 @@ export function lmeCorpus(e: LmeEntry, granularity: Granularity): { items: Corpu
     const sid = e.haystack_session_ids[si];
     const createdAt = e.haystack_dates[si] ?? '';
     if (granularity === 'session') {
-      items.push({ source: sid, text: session.map(m => `${m.role}: ${m.content}`).join('\n'), createdAt });
+      items.push({ source: sid, text: session.map(m => `${m.role}: ${m.content}`).join('\n'), createdAt, messages: session });
     } else {
       session.forEach((m, ti) => {
         const source = `${sid}#${ti}`;

@@ -1,0 +1,3922 @@
+{
+  "version": "1.6.0",
+  "commit": "d27c142",
+  "ranAt": "2026-12-05T08:12:46.110Z",
+  "benchmark": "mab-accurate-retrieval",
+  "durationMs": 78786,
+  "config": {
+    "dataset": "MemoryAgentBench Accurate_Retrieval",
+    "sources": [
+      "ruler_qa1_197K",
+      "ruler_qa2_421K"
+    ],
+    "embeddingModel": "Xenova/bge-small-en-v1.5",
+    "topK": 10,
+    "embedChars": 2000,
+    "runs": 1,
+    "hardware": {
+      "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+      "cores": 16,
+      "memoryGb": 31,
+      "os": "win32 10.0.26300",
+      "node": "v25.8.2",
+      "embeddingDevice": "cpu"
+    },
+    "embedCache": true,
+    "ingest": "whole"
+  },
+  "results": {
+    "answerHit5": {
+      "mean": 0.715,
+      "std": 0
+    },
+    "answerHit10": {
+      "mean": 0.83,
+      "std": 0
+    },
+    "readMs.p50": {
+      "mean": 120.5,
+      "std": 0
+    },
+    "readMs.p95": {
+      "mean": 205.5,
+      "std": 0
+    },
+    "writeMs.p50": {
+      "mean": 19.4,
+      "std": 0
+    },
+    "writeMs.p95": {
+      "mean": 28.2,
+      "std": 0
+    },
+    "contextTokensPerQuery": {
+      "mean": 2925,
+      "std": 0
+    },
+    "droppedQuestions": 0,
+    "runs": [
+      {
+        "questions": 200,
+        "answerHit5": 0.715,
+        "answerHit5N": 200,
+        "answerHit10": 0.83,
+        "answerHit10N": 200,
+        "readMs": {
+          "p50": 120.5,
+          "p95": 205.5,
+          "p99": 263,
+          "avg": 136.2,
+          "min": 75.5,
+          "max": 272.5
+        },
+        "writeMs": {
+          "p50": 19.4,
+          "p95": 28.2,
+          "p99": 32.7,
+          "avg": 20.5,
+          "min": 3.7,
+          "max": 2230.6
+        },
+        "contextTokensPerQuery": 2925
+      }
+    ]
+  },
+  "perCategory": {
+    "ruler_qa1_197K": {
+      "questions": 100,
+      "answerHit5": 0.88,
+      "answerHit5N": 100,
+      "answerHit10": 0.93,
+      "answerHit10N": 100,
+      "readMs": {
+        "p50": 110.8,
+        "p95": 133.5,
+        "p99": 142.1,
+        "avg": 109.1,
+        "min": 75.5,
+        "max": 142.1
+      },
+      "contextTokensPerQuery": 2839
+    },
+    "ruler_qa2_421K": {
+      "questions": 100,
+      "answerHit5": 0.55,
+      "answerHit5N": 100,
+      "answerHit10": 0.73,
+      "answerHit10N": 100,
+      "readMs": {
+        "p50": 169.5,
+        "p95": 213.6,
+        "p99": 272.5,
+        "avg": 163.3,
+        "min": 97.7,
+        "max": 272.5
+      },
+      "contextTokensPerQuery": 3011
+    }
+  },
+  "perQuestion": [
+    {
+      "questionId": "ruler_qa1_197K/0",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 105,
+      "retrievedSessionIds": [
+        "745",
+        "695",
+        "413",
+        "879",
+        "582",
+        "811",
+        "327",
+        "880",
+        "476",
+        "709"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/1",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 86,
+      "retrievedSessionIds": [
+        "879",
+        "413",
+        "880",
+        "695",
+        "811",
+        "476",
+        "862",
+        "745",
+        "430",
+        "158"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/2",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 116,
+      "retrievedSessionIds": [
+        "413",
+        "745",
+        "582",
+        "158",
+        "344",
+        "181",
+        "280",
+        "180",
+        "131",
+        "695"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/3",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 83,
+      "retrievedSessionIds": [
+        "413",
+        "745",
+        "582",
+        "181",
+        "158",
+        "344",
+        "517",
+        "293",
+        "536",
+        "576"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/4",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 78,
+      "retrievedSessionIds": [
+        "413",
+        "880",
+        "430",
+        "476",
+        "879",
+        "158",
+        "862",
+        "181",
+        "144",
+        "811"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/5",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 83,
+      "retrievedSessionIds": [
+        "811",
+        "879",
+        "880",
+        "625",
+        "155",
+        "695",
+        "387",
+        "517",
+        "726",
+        "469"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/6",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 89,
+      "retrievedSessionIds": [
+        "745",
+        "879",
+        "413",
+        "880",
+        "811",
+        "695",
+        "476",
+        "582",
+        "862",
+        "327"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/7",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 79,
+      "retrievedSessionIds": [
+        "879",
+        "413",
+        "158",
+        "430",
+        "880",
+        "476",
+        "862",
+        "811",
+        "695",
+        "181"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/8",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 86,
+      "retrievedSessionIds": [
+        "879",
+        "413",
+        "158",
+        "476",
+        "430",
+        "862",
+        "880",
+        "811",
+        "841",
+        "218"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/9",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 89,
+      "retrievedSessionIds": [
+        "413",
+        "158",
+        "709",
+        "181",
+        "476",
+        "879",
+        "430",
+        "880",
+        "862",
+        "811"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/10",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 85,
+      "retrievedSessionIds": [
+        "745",
+        "879",
+        "880",
+        "695",
+        "413",
+        "811",
+        "476",
+        "862",
+        "582",
+        "327"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/11",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 85,
+      "retrievedSessionIds": [
+        "745",
+        "582",
+        "413",
+        "344",
+        "255",
+        "173",
+        "484",
+        "355",
+        "371",
+        "811"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/12",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 87,
+      "retrievedSessionIds": [
+        "745",
+        "880",
+        "879",
+        "479",
+        "759",
+        "135",
+        "569",
+        "130",
+        "393",
+        "90"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/13",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 98,
+      "retrievedSessionIds": [
+        "582",
+        "413",
+        "745",
+        "695",
+        "180",
+        "158",
+        "769",
+        "430",
+        "469",
+        "854"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/14",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 99,
+      "retrievedSessionIds": [
+        "879",
+        "413",
+        "430",
+        "158",
+        "476",
+        "862",
+        "880",
+        "344",
+        "811",
+        "218"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/15",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 103,
+      "retrievedSessionIds": [
+        "413",
+        "879",
+        "695",
+        "476",
+        "811",
+        "430",
+        "880",
+        "862",
+        "218",
+        "745"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/16",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 91,
+      "retrievedSessionIds": [
+        "879",
+        "476",
+        "413",
+        "430",
+        "862",
+        "218",
+        "880",
+        "695",
+        "653",
+        "158"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/17",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 95,
+      "retrievedSessionIds": [
+        "653",
+        "218",
+        "842",
+        "180",
+        "31",
+        "879",
+        "387",
+        "476",
+        "118",
+        "144"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/18",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 90,
+      "retrievedSessionIds": [
+        "118",
+        "144",
+        "653",
+        "218",
+        "134",
+        "455",
+        "31",
+        "842",
+        "476",
+        "387"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/19",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 92,
+      "retrievedSessionIds": [
+        "118",
+        "387",
+        "865",
+        "649",
+        "96",
+        "325",
+        "328",
+        "712",
+        "653",
+        "862"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/20",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 93,
+      "retrievedSessionIds": [
+        "118",
+        "697",
+        "647",
+        "573",
+        "800",
+        "625",
+        "751",
+        "325",
+        "729",
+        "642"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/21",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 91,
+      "retrievedSessionIds": [
+        "430",
+        "862",
+        "413",
+        "879",
+        "218",
+        "811",
+        "158",
+        "880",
+        "476",
+        "653"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/22",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 94,
+      "retrievedSessionIds": [
+        "274",
+        "476",
+        "653",
+        "413",
+        "582",
+        "576",
+        "607",
+        "805",
+        "872",
+        "447"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/23",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 89,
+      "retrievedSessionIds": [
+        "274",
+        "879",
+        "413",
+        "430",
+        "862",
+        "158",
+        "653",
+        "476",
+        "387",
+        "144"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/24",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 76,
+      "retrievedSessionIds": [
+        "862",
+        "769",
+        "752",
+        "134",
+        "600",
+        "34",
+        "376",
+        "430",
+        "273",
+        "530"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/25",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 79,
+      "retrievedSessionIds": [
+        "387",
+        "325",
+        "530",
+        "670",
+        "134",
+        "840",
+        "330",
+        "411",
+        "109",
+        "72"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/26",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 107,
+      "retrievedSessionIds": [
+        "387",
+        "144",
+        "388",
+        "879",
+        "413",
+        "158",
+        "862",
+        "430",
+        "653",
+        "880"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/27",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 108,
+      "retrievedSessionIds": [
+        "144",
+        "387",
+        "862",
+        "97",
+        "865",
+        "469",
+        "325",
+        "155",
+        "479",
+        "118"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/28",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 108,
+      "retrievedSessionIds": [
+        "653",
+        "879",
+        "144",
+        "387",
+        "413",
+        "811",
+        "118",
+        "862",
+        "181",
+        "134"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/29",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 108,
+      "retrievedSessionIds": [
+        "144",
+        "387",
+        "862",
+        "325",
+        "888",
+        "718",
+        "865",
+        "695",
+        "600",
+        "752"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/30",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 103,
+      "retrievedSessionIds": [
+        "144",
+        "153",
+        "745",
+        "428",
+        "602",
+        "832",
+        "398",
+        "318",
+        "324",
+        "648"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/31",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 107,
+      "retrievedSessionIds": [
+        "387",
+        "144",
+        "879",
+        "413",
+        "862",
+        "653",
+        "430",
+        "388",
+        "181",
+        "158"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/32",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 99,
+      "retrievedSessionIds": [
+        "53",
+        "369",
+        "203",
+        "341",
+        "98",
+        "35",
+        "139",
+        "324",
+        "647",
+        "317"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/33",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 108,
+      "retrievedSessionIds": [
+        "387",
+        "144",
+        "388",
+        "455",
+        "36",
+        "95",
+        "714",
+        "759",
+        "648",
+        "832"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/34",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 111,
+      "retrievedSessionIds": [
+        "695",
+        "862",
+        "293",
+        "83",
+        "768",
+        "554",
+        "54",
+        "582",
+        "745",
+        "134"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/35",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 109,
+      "retrievedSessionIds": [
+        "695",
+        "862",
+        "330",
+        "888",
+        "216",
+        "454",
+        "134",
+        "811",
+        "582",
+        "865"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/36",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 114,
+      "retrievedSessionIds": [
+        "695",
+        "582",
+        "325",
+        "745",
+        "479",
+        "413",
+        "327",
+        "697",
+        "563",
+        "345"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/37",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 111,
+      "retrievedSessionIds": [
+        "695",
+        "751",
+        "134",
+        "245",
+        "200",
+        "276",
+        "155",
+        "187",
+        "204",
+        "582"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/38",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 113,
+      "retrievedSessionIds": [
+        "330",
+        "682",
+        "155",
+        "469",
+        "471",
+        "714",
+        "538",
+        "340",
+        "160",
+        "710"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/39",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 115,
+      "retrievedSessionIds": [
+        "330",
+        "155",
+        "469",
+        "471",
+        "682",
+        "340",
+        "422",
+        "714",
+        "538",
+        "160"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/40",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 111,
+      "retrievedSessionIds": [
+        "330",
+        "155",
+        "682",
+        "340",
+        "268",
+        "469",
+        "714",
+        "471",
+        "538",
+        "160"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/41",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 116,
+      "retrievedSessionIds": [
+        "811",
+        "695",
+        "745",
+        "879",
+        "501",
+        "601",
+        "792",
+        "486",
+        "3",
+        "431"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/42",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 118,
+      "retrievedSessionIds": [
+        "811",
+        "695",
+        "745",
+        "330",
+        "879",
+        "179",
+        "602",
+        "501",
+        "601",
+        "792"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/43",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 116,
+      "retrievedSessionIds": [
+        "811",
+        "879",
+        "469",
+        "182",
+        "517",
+        "387",
+        "12",
+        "726",
+        "607",
+        "886"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/44",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 119,
+      "retrievedSessionIds": [
+        "879",
+        "430",
+        "811",
+        "413",
+        "158",
+        "862",
+        "144",
+        "476",
+        "880",
+        "653"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/45",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 121,
+      "retrievedSessionIds": [
+        "158",
+        "476",
+        "36",
+        "879",
+        "430",
+        "218",
+        "413",
+        "880",
+        "862",
+        "811"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/46",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 120,
+      "retrievedSessionIds": [
+        "430",
+        "139",
+        "642",
+        "812",
+        "68",
+        "823",
+        "18",
+        "53",
+        "311",
+        "221"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/47",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 119,
+      "retrievedSessionIds": [
+        "862",
+        "430",
+        "413",
+        "879",
+        "158",
+        "811",
+        "181",
+        "653",
+        "880",
+        "476"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/48",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 127,
+      "retrievedSessionIds": [
+        "430",
+        "879",
+        "413",
+        "158",
+        "862",
+        "880",
+        "476",
+        "811",
+        "653",
+        "181"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/49",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 115,
+      "retrievedSessionIds": [
+        "456",
+        "862",
+        "330",
+        "216",
+        "54",
+        "454",
+        "204",
+        "695",
+        "811",
+        "325"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/50",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 128,
+      "retrievedSessionIds": [
+        "456",
+        "54",
+        "695",
+        "862",
+        "325",
+        "811",
+        "293",
+        "600",
+        "582",
+        "134"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/51",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 128,
+      "retrievedSessionIds": [
+        "862",
+        "879",
+        "54",
+        "501",
+        "355",
+        "755",
+        "811",
+        "399",
+        "293",
+        "493"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/52",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 117,
+      "retrievedSessionIds": [
+        "325",
+        "469",
+        "54",
+        "805",
+        "181",
+        "517",
+        "229",
+        "758",
+        "196",
+        "412"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/53",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 127,
+      "retrievedSessionIds": [
+        "862",
+        "273",
+        "357",
+        "293",
+        "83",
+        "54",
+        "768",
+        "442",
+        "325",
+        "134"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/54",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 128,
+      "retrievedSessionIds": [
+        "862",
+        "879",
+        "501",
+        "135",
+        "349",
+        "493",
+        "637",
+        "868",
+        "399",
+        "463"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/55",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 133,
+      "retrievedSessionIds": [
+        "330",
+        "682",
+        "134",
+        "536",
+        "797",
+        "415",
+        "293",
+        "865",
+        "582",
+        "695"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/56",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 133,
+      "retrievedSessionIds": [
+        "134",
+        "330",
+        "682",
+        "536",
+        "797",
+        "415",
+        "670",
+        "97",
+        "665",
+        "484"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/57",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 121,
+      "retrievedSessionIds": [
+        "330",
+        "536",
+        "134",
+        "682",
+        "797",
+        "415",
+        "389",
+        "743",
+        "803",
+        "203"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/58",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 135,
+      "retrievedSessionIds": [
+        "879",
+        "413",
+        "862",
+        "476",
+        "218",
+        "811",
+        "430",
+        "325",
+        "653",
+        "880"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/59",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 128,
+      "retrievedSessionIds": [
+        "200",
+        "879",
+        "841",
+        "328",
+        "735",
+        "885",
+        "844",
+        "68",
+        "97",
+        "594"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/60",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 135,
+      "retrievedSessionIds": [
+        "200",
+        "97",
+        "770",
+        "813",
+        "29",
+        "130",
+        "355",
+        "642",
+        "600",
+        "12"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/61",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 132,
+      "retrievedSessionIds": [
+        "702",
+        "872",
+        "200",
+        "355",
+        "131",
+        "176",
+        "808",
+        "118",
+        "879",
+        "782"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/62",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 134,
+      "retrievedSessionIds": [
+        "879",
+        "144",
+        "702",
+        "413",
+        "862",
+        "325",
+        "547",
+        "134",
+        "34",
+        "274"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/63",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 129,
+      "retrievedSessionIds": [
+        "702",
+        "886",
+        "31",
+        "180",
+        "187",
+        "718",
+        "81",
+        "625",
+        "517",
+        "76"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/64",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 142,
+      "retrievedSessionIds": [
+        "180",
+        "872",
+        "36",
+        "685",
+        "173",
+        "717",
+        "141",
+        "509",
+        "318",
+        "325"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/65",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 128,
+      "retrievedSessionIds": [
+        "412",
+        "325",
+        "872",
+        "714",
+        "213",
+        "210",
+        "65",
+        "697",
+        "155",
+        "625"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/66",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 131,
+      "retrievedSessionIds": [
+        "412",
+        "325",
+        "695",
+        "582",
+        "476",
+        "48",
+        "293",
+        "862",
+        "330",
+        "118"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/67",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 114,
+      "retrievedSessionIds": [
+        "412",
+        "325",
+        "155",
+        "695",
+        "387",
+        "170",
+        "755",
+        "171",
+        "879",
+        "526"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/68",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 99,
+      "retrievedSessionIds": [
+        "325",
+        "412",
+        "36",
+        "173",
+        "501",
+        "811",
+        "718",
+        "530",
+        "378",
+        "808"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/69",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 102,
+      "retrievedSessionIds": [
+        "325",
+        "0",
+        "378",
+        "682",
+        "412",
+        "517",
+        "886",
+        "216",
+        "68",
+        "97"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/70",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 96,
+      "retrievedSessionIds": [
+        "389",
+        "426",
+        "878",
+        "680",
+        "836",
+        "75",
+        "65",
+        "325",
+        "412",
+        "696"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/71",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 110,
+      "retrievedSessionIds": [
+        "412",
+        "325",
+        "36",
+        "173",
+        "387",
+        "879",
+        "811",
+        "35",
+        "880",
+        "432"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/72",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 102,
+      "retrievedSessionIds": [
+        "179",
+        "98",
+        "139",
+        "678",
+        "856",
+        "658",
+        "135",
+        "335",
+        "371",
+        "850"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/73",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 106,
+      "retrievedSessionIds": [
+        "879",
+        "754",
+        "856",
+        "862",
+        "413",
+        "811",
+        "371",
+        "850",
+        "484",
+        "745"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/74",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 112,
+      "retrievedSessionIds": [
+        "167",
+        "811",
+        "551",
+        "476",
+        "766",
+        "451",
+        "187",
+        "149",
+        "148",
+        "287"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/75",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 104,
+      "retrievedSessionIds": [
+        "551",
+        "167",
+        "811",
+        "451",
+        "766",
+        "274",
+        "149",
+        "476",
+        "47",
+        "148"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/76",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 108,
+      "retrievedSessionIds": [
+        "769",
+        "709",
+        "656",
+        "695",
+        "412",
+        "293",
+        "745",
+        "53",
+        "650",
+        "280"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/77",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 129,
+      "retrievedSessionIds": [
+        "430",
+        "709",
+        "862",
+        "879",
+        "218",
+        "413",
+        "476",
+        "811",
+        "880",
+        "158"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/78",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 112,
+      "retrievedSessionIds": [
+        "218",
+        "879",
+        "413",
+        "842",
+        "158",
+        "430",
+        "862",
+        "880",
+        "319",
+        "476"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/79",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 125,
+      "retrievedSessionIds": [
+        "879",
+        "218",
+        "413",
+        "842",
+        "430",
+        "319",
+        "862",
+        "880",
+        "158",
+        "653"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/80",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 106,
+      "retrievedSessionIds": [
+        "879",
+        "842",
+        "862",
+        "811",
+        "319",
+        "476",
+        "682",
+        "273",
+        "695",
+        "430"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/81",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 102,
+      "retrievedSessionIds": [
+        "842",
+        "879",
+        "862",
+        "319",
+        "682",
+        "811",
+        "476",
+        "273",
+        "695",
+        "218"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/82",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 111,
+      "retrievedSessionIds": [
+        "842",
+        "218",
+        "879",
+        "319",
+        "413",
+        "430",
+        "862",
+        "880",
+        "158",
+        "653"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/83",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 105,
+      "retrievedSessionIds": [
+        "880",
+        "298",
+        "161",
+        "848",
+        "124",
+        "463",
+        "15",
+        "803",
+        "622",
+        "273"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/84",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 106,
+      "retrievedSessionIds": [
+        "880",
+        "622",
+        "158",
+        "298",
+        "848",
+        "293",
+        "633",
+        "841",
+        "803",
+        "268"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/85",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 116,
+      "retrievedSessionIds": [
+        "97",
+        "39",
+        "298",
+        "484",
+        "751",
+        "369",
+        "29",
+        "670",
+        "94",
+        "642"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/86",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 122,
+      "retrievedSessionIds": [
+        "568",
+        "268",
+        "747",
+        "542",
+        "503",
+        "217",
+        "34",
+        "97",
+        "411",
+        "94"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/87",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 111,
+      "retrievedSessionIds": [
+        "218",
+        "880",
+        "879",
+        "862",
+        "811",
+        "413",
+        "430",
+        "842",
+        "568",
+        "841"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/88",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 101,
+      "retrievedSessionIds": [
+        "568",
+        "501",
+        "389",
+        "293",
+        "268",
+        "811",
+        "484",
+        "530",
+        "131",
+        "695"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/89",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 110,
+      "retrievedSessionIds": [
+        "218",
+        "880",
+        "879",
+        "568",
+        "653",
+        "430",
+        "862",
+        "413",
+        "158",
+        "811"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/90",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 117,
+      "retrievedSessionIds": [
+        "879",
+        "327",
+        "880",
+        "413",
+        "745",
+        "695",
+        "811",
+        "476",
+        "582",
+        "862"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/91",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 112,
+      "retrievedSessionIds": [
+        "327",
+        "880",
+        "813",
+        "479",
+        "325",
+        "369",
+        "695",
+        "413",
+        "881",
+        "862"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/92",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 115,
+      "retrievedSessionIds": [
+        "238",
+        "85",
+        "479",
+        "695",
+        "653",
+        "268",
+        "697",
+        "273",
+        "582",
+        "293"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/93",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 113,
+      "retrievedSessionIds": [
+        "649",
+        "880",
+        "218",
+        "653",
+        "387",
+        "879",
+        "180",
+        "842",
+        "388",
+        "658"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/94",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 122,
+      "retrievedSessionIds": [
+        "653",
+        "649",
+        "218",
+        "387",
+        "85",
+        "533",
+        "781",
+        "180",
+        "842",
+        "319"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/95",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 117,
+      "retrievedSessionIds": [
+        "880",
+        "649",
+        "327",
+        "34",
+        "879",
+        "238",
+        "769",
+        "752",
+        "633",
+        "530"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/96",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 115,
+      "retrievedSessionIds": [
+        "115",
+        "593",
+        "702",
+        "43",
+        "61",
+        "99",
+        "790",
+        "873",
+        "331",
+        "414"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/97",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 108,
+      "retrievedSessionIds": [
+        "115",
+        "593",
+        "99",
+        "790",
+        "873",
+        "232",
+        "136",
+        "548",
+        "414",
+        "702"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/98",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 111,
+      "retrievedSessionIds": [
+        "414",
+        "99",
+        "115",
+        "593",
+        "790",
+        "136",
+        "331",
+        "548",
+        "9",
+        "43"
+      ]
+    },
+    {
+      "questionId": "ruler_qa1_197K/99",
+      "questionType": "ruler_qa1_197K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 116,
+      "retrievedSessionIds": [
+        "99",
+        "593",
+        "790",
+        "232",
+        "115",
+        "136",
+        "9",
+        "429",
+        "548",
+        "702"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/0",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 118,
+      "retrievedSessionIds": [
+        "1387",
+        "71",
+        "479",
+        "876",
+        "1326",
+        "669",
+        "1104",
+        "514",
+        "456",
+        "1427"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/1",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 103,
+      "retrievedSessionIds": [
+        "154",
+        "161",
+        "1383",
+        "1411",
+        "1269",
+        "277",
+        "636",
+        "123",
+        "1261",
+        "162"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/2",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 102,
+      "retrievedSessionIds": [
+        "263",
+        "699",
+        "1094",
+        "1380",
+        "524",
+        "149",
+        "178",
+        "550",
+        "1124",
+        "977"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/3",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 98,
+      "retrievedSessionIds": [
+        "278",
+        "518",
+        "944",
+        "62",
+        "688",
+        "101",
+        "301",
+        "1500",
+        "851",
+        "171"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/4",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 104,
+      "retrievedSessionIds": [
+        "1121",
+        "511",
+        "1238",
+        "948",
+        "1360",
+        "680",
+        "87",
+        "892",
+        "1127",
+        "836"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/5",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 108,
+      "retrievedSessionIds": [
+        "1368",
+        "911",
+        "976",
+        "510",
+        "1591",
+        "278",
+        "321",
+        "198",
+        "686",
+        "333"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/6",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 99,
+      "retrievedSessionIds": [
+        "788",
+        "1024",
+        "1474",
+        "1374",
+        "1243",
+        "500",
+        "1409",
+        "246",
+        "975",
+        "1111"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/7",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 105,
+      "retrievedSessionIds": [
+        "27",
+        "971",
+        "268",
+        "873",
+        "490",
+        "231",
+        "1381",
+        "1278",
+        "1292",
+        "1144"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/8",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 101,
+      "retrievedSessionIds": [
+        "797",
+        "1223",
+        "1240",
+        "1519",
+        "629",
+        "1364",
+        "753",
+        "1071",
+        "861",
+        "615"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/9",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 103,
+      "retrievedSessionIds": [
+        "1074",
+        "1054",
+        "1389",
+        "863",
+        "909",
+        "1011",
+        "948",
+        "16",
+        "372",
+        "641"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/10",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 112,
+      "retrievedSessionIds": [
+        "915",
+        "691",
+        "530",
+        "1446",
+        "745",
+        "383",
+        "1390",
+        "770",
+        "1426",
+        "757"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/11",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 111,
+      "retrievedSessionIds": [
+        "334",
+        "473",
+        "1241",
+        "1100",
+        "852",
+        "47",
+        "107",
+        "340",
+        "1102",
+        "71"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/12",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 117,
+      "retrievedSessionIds": [
+        "393",
+        "1151",
+        "394",
+        "1456",
+        "1058",
+        "675",
+        "269",
+        "183",
+        "1431",
+        "1314"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/13",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 104,
+      "retrievedSessionIds": [
+        "574",
+        "423",
+        "601",
+        "396",
+        "634",
+        "406",
+        "591",
+        "1049",
+        "1274",
+        "942"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/14",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 111,
+      "retrievedSessionIds": [
+        "1474",
+        "1524",
+        "109",
+        "1161",
+        "1545",
+        "19",
+        "1277",
+        "1426",
+        "1345",
+        "44"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/15",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 116,
+      "retrievedSessionIds": [
+        "876",
+        "1426",
+        "419",
+        "1138",
+        "73",
+        "1309",
+        "1494",
+        "1412",
+        "1387",
+        "1220"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/16",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 107,
+      "retrievedSessionIds": [
+        "895",
+        "1282",
+        "799",
+        "1040",
+        "1160",
+        "1144",
+        "1226",
+        "731",
+        "1410",
+        "1381"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/17",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 107,
+      "retrievedSessionIds": [
+        "116",
+        "1422",
+        "613",
+        "390",
+        "563",
+        "1574",
+        "713",
+        "668",
+        "1046",
+        "10"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/18",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 123,
+      "retrievedSessionIds": [
+        "869",
+        "1597",
+        "245",
+        "962",
+        "648",
+        "194",
+        "1310",
+        "800",
+        "1317",
+        "1252"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/19",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 110,
+      "retrievedSessionIds": [
+        "1390",
+        "7",
+        "876",
+        "335",
+        "797",
+        "1115",
+        "245",
+        "1106",
+        "114",
+        "479"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/20",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 123,
+      "retrievedSessionIds": [
+        "1578",
+        "49",
+        "1595",
+        "742",
+        "877",
+        "1003",
+        "1187",
+        "1464",
+        "739",
+        "1579"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/21",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 112,
+      "retrievedSessionIds": [
+        "385",
+        "352",
+        "200",
+        "1225",
+        "1176",
+        "447",
+        "557",
+        "1568",
+        "1457",
+        "576"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/22",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 115,
+      "retrievedSessionIds": [
+        "303",
+        "391",
+        "1398",
+        "1167",
+        "1509",
+        "351",
+        "453",
+        "374",
+        "548",
+        "1303"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/23",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 117,
+      "retrievedSessionIds": [
+        "950",
+        "1500",
+        "109",
+        "1455",
+        "1604",
+        "1365",
+        "345",
+        "1010",
+        "847",
+        "918"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/24",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 116,
+      "retrievedSessionIds": [
+        "338",
+        "1345",
+        "1161",
+        "152",
+        "1016",
+        "251",
+        "1003",
+        "888",
+        "127",
+        "8"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/25",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 141,
+      "retrievedSessionIds": [
+        "140",
+        "125",
+        "1298",
+        "695",
+        "958",
+        "1424",
+        "1482",
+        "45",
+        "655",
+        "71"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/26",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 132,
+      "retrievedSessionIds": [
+        "766",
+        "416",
+        "895",
+        "380",
+        "324",
+        "342",
+        "802",
+        "37",
+        "1237",
+        "1493"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/27",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 122,
+      "retrievedSessionIds": [
+        "1415",
+        "6",
+        "1215",
+        "178",
+        "89",
+        "35",
+        "197",
+        "866",
+        "704",
+        "1410"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/28",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 164,
+      "retrievedSessionIds": [
+        "1297",
+        "136",
+        "1469",
+        "411",
+        "1407",
+        "1251",
+        "302",
+        "846",
+        "860",
+        "295"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/29",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 180,
+      "retrievedSessionIds": [
+        "1084",
+        "785",
+        "889",
+        "209",
+        "399",
+        "716",
+        "1452",
+        "1531",
+        "1006",
+        "1015"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/30",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 162,
+      "retrievedSessionIds": [
+        "1132",
+        "1065",
+        "476",
+        "756",
+        "1050",
+        "51",
+        "1045",
+        "585",
+        "1087",
+        "1530"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/31",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 133,
+      "retrievedSessionIds": [
+        "115",
+        "106",
+        "1279",
+        "625",
+        "235",
+        "1379",
+        "1381",
+        "45",
+        "585",
+        "51"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/32",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 126,
+      "retrievedSessionIds": [
+        "564",
+        "1583",
+        "1527",
+        "193",
+        "139",
+        "1436",
+        "1159",
+        "812",
+        "576",
+        "956"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/33",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 135,
+      "retrievedSessionIds": [
+        "1585",
+        "574",
+        "1526",
+        "1143",
+        "1290",
+        "1351",
+        "1070",
+        "587",
+        "184",
+        "255"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/34",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 146,
+      "retrievedSessionIds": [
+        "562",
+        "1018",
+        "1441",
+        "1505",
+        "1369",
+        "840",
+        "1491",
+        "902",
+        "1555",
+        "1110"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/35",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 164,
+      "retrievedSessionIds": [
+        "1443",
+        "758",
+        "551",
+        "652",
+        "1318",
+        "649",
+        "733",
+        "1048",
+        "1552",
+        "991"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/36",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 182,
+      "retrievedSessionIds": [
+        "1558",
+        "868",
+        "1145",
+        "425",
+        "84",
+        "1243",
+        "570",
+        "89",
+        "751",
+        "63"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/37",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 174,
+      "retrievedSessionIds": [
+        "357",
+        "1300",
+        "56",
+        "994",
+        "876",
+        "1369",
+        "959",
+        "272",
+        "1509",
+        "1214"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/38",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 175,
+      "retrievedSessionIds": [
+        "377",
+        "1450",
+        "719",
+        "1247",
+        "665",
+        "1355",
+        "58",
+        "671",
+        "1163",
+        "1408"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/39",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 171,
+      "retrievedSessionIds": [
+        "500",
+        "1181",
+        "70",
+        "1334",
+        "616",
+        "1529",
+        "815",
+        "1326",
+        "1250",
+        "1153"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/40",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 167,
+      "retrievedSessionIds": [
+        "761",
+        "1306",
+        "1175",
+        "469",
+        "1359",
+        "1086",
+        "199",
+        "1545",
+        "419",
+        "1330"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/41",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 168,
+      "retrievedSessionIds": [
+        "164",
+        "195",
+        "832",
+        "470",
+        "846",
+        "1409",
+        "1590",
+        "1239",
+        "1312",
+        "1093"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/42",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 190,
+      "retrievedSessionIds": [
+        "114",
+        "874",
+        "1394",
+        "1418",
+        "767",
+        "231",
+        "614",
+        "996",
+        "197",
+        "513"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/43",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 183,
+      "retrievedSessionIds": [
+        "668",
+        "65",
+        "698",
+        "1149",
+        "825",
+        "527",
+        "575",
+        "1315",
+        "971",
+        "901"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/44",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 186,
+      "retrievedSessionIds": [
+        "1374",
+        "1247",
+        "869",
+        "462",
+        "272",
+        "245",
+        "360",
+        "1395",
+        "948",
+        "194"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/45",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 178,
+      "retrievedSessionIds": [
+        "1442",
+        "341",
+        "1541",
+        "828",
+        "260",
+        "1206",
+        "514",
+        "908",
+        "1582",
+        "60"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/46",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 177,
+      "retrievedSessionIds": [
+        "428",
+        "1434",
+        "609",
+        "1082",
+        "1234",
+        "180",
+        "1499",
+        "947",
+        "366",
+        "118"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/47",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 169,
+      "retrievedSessionIds": [
+        "991",
+        "87",
+        "618",
+        "1552",
+        "733",
+        "789",
+        "1395",
+        "1361",
+        "1483",
+        "1602"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/48",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 168,
+      "retrievedSessionIds": [
+        "239",
+        "1481",
+        "122",
+        "1570",
+        "202",
+        "1155",
+        "1362",
+        "916",
+        "427",
+        "1599"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/49",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 192,
+      "retrievedSessionIds": [
+        "1475",
+        "1141",
+        "572",
+        "1593",
+        "533",
+        "451",
+        "558",
+        "1184",
+        "126",
+        "612"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/50",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 190,
+      "retrievedSessionIds": [
+        "1281",
+        "1010",
+        "195",
+        "267",
+        "464",
+        "954",
+        "1471",
+        "1444",
+        "155",
+        "621"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/51",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 190,
+      "retrievedSessionIds": [
+        "1283",
+        "1469",
+        "348",
+        "1199",
+        "451",
+        "394",
+        "258",
+        "182",
+        "981",
+        "101"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/52",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 173,
+      "retrievedSessionIds": [
+        "397",
+        "1192",
+        "224",
+        "189",
+        "1535",
+        "877",
+        "81",
+        "482",
+        "1478",
+        "27"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/53",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 180,
+      "retrievedSessionIds": [
+        "1243",
+        "1455",
+        "468",
+        "1482",
+        "1026",
+        "1391",
+        "147",
+        "950",
+        "1373",
+        "408"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/54",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 197,
+      "retrievedSessionIds": [
+        "613",
+        "101",
+        "778",
+        "158",
+        "258",
+        "249",
+        "952",
+        "925",
+        "1018",
+        "106"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/55",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 193,
+      "retrievedSessionIds": [
+        "2",
+        "821",
+        "1205",
+        "871",
+        "1375",
+        "1135",
+        "1386",
+        "717",
+        "61",
+        "150"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/56",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 180,
+      "retrievedSessionIds": [
+        "1133",
+        "785",
+        "1550",
+        "963",
+        "1416",
+        "405",
+        "803",
+        "881",
+        "1077",
+        "644"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/57",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 178,
+      "retrievedSessionIds": [
+        "31",
+        "1517",
+        "206",
+        "1185",
+        "47",
+        "1211",
+        "1082",
+        "290",
+        "1213",
+        "407"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/58",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 186,
+      "retrievedSessionIds": [
+        "662",
+        "42",
+        "1283",
+        "265",
+        "556",
+        "356",
+        "690",
+        "653",
+        "775",
+        "1466"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/59",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 168,
+      "retrievedSessionIds": [
+        "331",
+        "1203",
+        "661",
+        "1388",
+        "349",
+        "885",
+        "255",
+        "1210",
+        "1583",
+        "124"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/60",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 175,
+      "retrievedSessionIds": [
+        "164",
+        "461",
+        "404",
+        "43",
+        "903",
+        "1140",
+        "972",
+        "1397",
+        "555",
+        "1176"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/61",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 147,
+      "retrievedSessionIds": [
+        "475",
+        "1029",
+        "80",
+        "1165",
+        "1041",
+        "1098",
+        "1058",
+        "608",
+        "827",
+        "340"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/62",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 198,
+      "retrievedSessionIds": [
+        "1142",
+        "274",
+        "376",
+        "222",
+        "1168",
+        "896",
+        "931",
+        "202",
+        "777",
+        "432"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/63",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 196,
+      "retrievedSessionIds": [
+        "8",
+        "778",
+        "1052",
+        "464",
+        "1435",
+        "11",
+        "125",
+        "1153",
+        "1457",
+        "301"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/64",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 196,
+      "retrievedSessionIds": [
+        "799",
+        "967",
+        "24",
+        "532",
+        "876",
+        "1440",
+        "966",
+        "489",
+        "801",
+        "1472"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/65",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 196,
+      "retrievedSessionIds": [
+        "77",
+        "1362",
+        "545",
+        "1185",
+        "1192",
+        "1403",
+        "1062",
+        "269",
+        "1427",
+        "883"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/66",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 195,
+      "retrievedSessionIds": [
+        "997",
+        "226",
+        "1117",
+        "95",
+        "639",
+        "974",
+        "1066",
+        "41",
+        "111",
+        "429"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/67",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 198,
+      "retrievedSessionIds": [
+        "1313",
+        "112",
+        "23",
+        "500",
+        "156",
+        "1096",
+        "678",
+        "121",
+        "258",
+        "778"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/68",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 193,
+      "retrievedSessionIds": [
+        "1417",
+        "932",
+        "1023",
+        "1193",
+        "670",
+        "1146",
+        "481",
+        "716",
+        "1131",
+        "1486"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/69",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 198,
+      "retrievedSessionIds": [
+        "1110",
+        "839",
+        "49",
+        "44",
+        "710",
+        "979",
+        "882",
+        "1294",
+        "1280",
+        "1047"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/70",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 205,
+      "retrievedSessionIds": [
+        "803",
+        "644",
+        "661",
+        "1077",
+        "774",
+        "1207",
+        "921",
+        "758",
+        "1211",
+        "1332"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/71",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 212,
+      "retrievedSessionIds": [
+        "1276",
+        "946",
+        "1061",
+        "1162",
+        "1123",
+        "1354",
+        "233",
+        "111",
+        "1321",
+        "368"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/72",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 211,
+      "retrievedSessionIds": [
+        "1314",
+        "1280",
+        "377",
+        "1206",
+        "571",
+        "418",
+        "1053",
+        "954",
+        "1089",
+        "602"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/73",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 212,
+      "retrievedSessionIds": [
+        "307",
+        "1455",
+        "1583",
+        "1016",
+        "316",
+        "215",
+        "1581",
+        "1083",
+        "1454",
+        "1205"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/74",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 197,
+      "retrievedSessionIds": [
+        "209",
+        "272",
+        "1106",
+        "1014",
+        "406",
+        "245",
+        "82",
+        "897",
+        "483",
+        "422"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/75",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 220,
+      "retrievedSessionIds": [
+        "1407",
+        "1345",
+        "107",
+        "1363",
+        "459",
+        "729",
+        "259",
+        "877",
+        "1161",
+        "272"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/76",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 205,
+      "retrievedSessionIds": [
+        "765",
+        "1028",
+        "110",
+        "889",
+        "213",
+        "357",
+        "690",
+        "402",
+        "1129",
+        "1008"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/77",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 199,
+      "retrievedSessionIds": [
+        "939",
+        "1554",
+        "196",
+        "575",
+        "436",
+        "372",
+        "986",
+        "344",
+        "1231",
+        "537"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/78",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 204,
+      "retrievedSessionIds": [
+        "149",
+        "1376",
+        "689",
+        "1374",
+        "221",
+        "872",
+        "754",
+        "4",
+        "1428",
+        "1567"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/79",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 203,
+      "retrievedSessionIds": [
+        "253",
+        "1020",
+        "1012",
+        "871",
+        "309",
+        "568",
+        "183",
+        "1191",
+        "1380",
+        "1232"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/80",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 214,
+      "retrievedSessionIds": [
+        "1220",
+        "1484",
+        "1011",
+        "560",
+        "319",
+        "1381",
+        "1005",
+        "1505",
+        "394",
+        "954"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/81",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 263,
+      "retrievedSessionIds": [
+        "281",
+        "531",
+        "1575",
+        "1301",
+        "1441",
+        "1179",
+        "1356",
+        "299",
+        "154",
+        "36"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/82",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 272,
+      "retrievedSessionIds": [
+        "842",
+        "462",
+        "1359",
+        "921",
+        "1553",
+        "1142",
+        "1073",
+        "971",
+        "252",
+        "323"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/83",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 216,
+      "retrievedSessionIds": [
+        "1345",
+        "992",
+        "524",
+        "1486",
+        "1001",
+        "920",
+        "805",
+        "1341",
+        "423",
+        "31"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/84",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 205,
+      "retrievedSessionIds": [
+        "1272",
+        "729",
+        "1024",
+        "948",
+        "554",
+        "222",
+        "876",
+        "209",
+        "1224",
+        "1420"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/85",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 165,
+      "retrievedSessionIds": [
+        "565",
+        "1539",
+        "685",
+        "968",
+        "1061",
+        "689",
+        "1254",
+        "781",
+        "1013",
+        "744"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/86",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 168,
+      "retrievedSessionIds": [
+        "1331",
+        "1358",
+        "1532",
+        "1456",
+        "1311",
+        "3",
+        "1158",
+        "986",
+        "333",
+        "616"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/87",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 164,
+      "retrievedSessionIds": [
+        "1327",
+        "4",
+        "159",
+        "923",
+        "132",
+        "1351",
+        "1105",
+        "141",
+        "353",
+        "966"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/88",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 173,
+      "retrievedSessionIds": [
+        "10",
+        "1368",
+        "1049",
+        "474",
+        "123",
+        "1460",
+        "1367",
+        "284",
+        "1332",
+        "275"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/89",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 165,
+      "retrievedSessionIds": [
+        "1103",
+        "748",
+        "197",
+        "824",
+        "1307",
+        "1274",
+        "395",
+        "482",
+        "1089",
+        "624"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/90",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 154,
+      "retrievedSessionIds": [
+        "1329",
+        "1499",
+        "1019",
+        "229",
+        "716",
+        "491",
+        "291",
+        "341",
+        "28",
+        "1601"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/91",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 1,
+      "latencyMs": 176,
+      "retrievedSessionIds": [
+        "1584",
+        "922",
+        "285",
+        "694",
+        "350",
+        "764",
+        "1291",
+        "1439",
+        "981",
+        "1349"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/92",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 164,
+      "retrievedSessionIds": [
+        "862",
+        "1050",
+        "795",
+        "1339",
+        "1251",
+        "92",
+        "759",
+        "1384",
+        "1462",
+        "897"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/93",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 174,
+      "retrievedSessionIds": [
+        "601",
+        "282",
+        "1212",
+        "1072",
+        "486",
+        "1158",
+        "936",
+        "1260",
+        "1215",
+        "1348"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/94",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 171,
+      "retrievedSessionIds": [
+        "1068",
+        "739",
+        "850",
+        "1164",
+        "1089",
+        "1038",
+        "752",
+        "253",
+        "460",
+        "202"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/95",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 198,
+      "retrievedSessionIds": [
+        "755",
+        "784",
+        "653",
+        "120",
+        "966",
+        "599",
+        "1100",
+        "1320",
+        "1416",
+        "190"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/96",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 0,
+      "recall10": 0,
+      "latencyMs": 167,
+      "retrievedSessionIds": [
+        "1153",
+        "1288",
+        "532",
+        "1120",
+        "1437",
+        "1409",
+        "868",
+        "1398",
+        "692",
+        "374"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/97",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 163,
+      "retrievedSessionIds": [
+        "1440",
+        "464",
+        "1483",
+        "1513",
+        "860",
+        "1433",
+        "1058",
+        "743",
+        "1031",
+        "803"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/98",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 169,
+      "retrievedSessionIds": [
+        "245",
+        "1576",
+        "132",
+        "1043",
+        "1555",
+        "662",
+        "671",
+        "1358",
+        "1183",
+        "118"
+      ]
+    },
+    {
+      "questionId": "ruler_qa2_421K/99",
+      "questionType": "ruler_qa2_421K",
+      "recall5": 1,
+      "recall10": 1,
+      "latencyMs": 160,
+      "retrievedSessionIds": [
+        "1555",
+        "1044",
+        "870",
+        "131",
+        "1296",
+        "365",
+        "1321",
+        "1299",
+        "321",
+        "397"
+      ]
+    }
+  ],
+  "notes": "Retrieval proxy, not QA accuracy: answer_hit@k = a retrieved item contains a gold answer verbatim (case-insensitive). No evidence labels exist, so recall_all and NDCG are not computed. Questions whose answer is absent from the context are dropped. FactConsolidation: one item per numbered fact, timestamps increasing with the fact number. Other sources: blank-line passages up to 1,500 characters. Runs executed on one machine, possibly concurrently with other runs."
+}

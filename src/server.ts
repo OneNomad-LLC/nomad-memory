@@ -23,7 +23,7 @@ import {
   maintainIntervalMs,
 } from './maintenance.js';
 import { getVersion } from './version.js';
-import { search, formatRecalledMemories } from './search.js';
+import { search, formatRecalledMemories, expandToWholeMemories } from './search.js';
 import { graphAwareRerank, graphAwareRerankPPR } from './graph-rerank.js';
 import { extractFromConversation } from './extractor.js';
 import { extractRules, formatRulesForPrompt, normalizeScope } from './procedural.js';
@@ -143,11 +143,12 @@ server.registerTool(
       tag: z.string().optional().describe('Filter by exact tag match. Consumer-defined (e.g. "cortex_type:action_item").'),
       cognitiveLoad: z.enum(['low', 'normal', 'high']).optional().describe('From Persona. "high" returns top 3 only.'),
       format: z.boolean().optional().describe('If true, returns formatted text grouped by cognitive layer instead of JSON.'),
+      wholeMemory: z.boolean().optional().describe('A long memory is stored as pieces and search returns the piece that matched. If true, returns the whole memory instead, with the matched piece as `matchedPiece`. Use it when you need the surrounding text (dates, who said what); it costs more tokens.'),
       graphRerank: z.union([z.boolean(), z.enum(['lite', 'ppr'])]).optional().describe('Graph-aware rerank mode. Default is `"lite"`: 1-hop expansion + score boost (HippoRAG-lite, fast, self-no-ops without graph data). `false` = pure similarity ranking. `"ppr"` = full Personalized PageRank walk from query-seed entities (Gutiérrez et al, NeurIPS 2024 — more accurate on multi-hop QA at modest extra cost). PPR falls back to lite when the graph has < 4 entities or > 500 nodes.'),
       budgetTokens: z.number().min(50).max(50000).optional().describe('Token budget for the returned set. Greedy fill by score × importance, stops before exceeding the budget. Alternative to maxResults for context-slot callers.'),
     }),
   },
-  async ({ query, maxResults, domain, topic, tag, cognitiveLoad, format: formatOutput, graphRerank, budgetTokens }) => {
+  async ({ query, maxResults, domain, topic, tag, cognitiveLoad, format: formatOutput, wholeMemory, graphRerank, budgetTokens }) => {
     let effectiveMaxResults = maxResults;
     if (cognitiveLoad === 'high') {
       effectiveMaxResults = Math.min(effectiveMaxResults ?? 10, 3);
@@ -171,6 +172,8 @@ server.registerTool(
         // only results on any error.
       }
     }
+    // Before the budget fill, so the budget counts the text that is actually returned.
+    if (wholeMemory) selected = await expandToWholeMemories(storage, selected);
     if (budgetTokens) {
       const fill = greedyBudgetFill(selected, budgetTokens);
       selected = fill.selected;
@@ -194,6 +197,7 @@ server.registerTool(
       results: selected.map(r => ({
         id: r.chunk.id,
         content: r.chunk.content,
+        ...(r.matchedPiece !== undefined ? { matchedPiece: r.matchedPiece } : {}),
         type: r.chunk.type,
         layer: r.chunk.cognitiveLayer,
         tier: r.chunk.tier,

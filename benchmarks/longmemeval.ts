@@ -29,6 +29,8 @@ const granularity = (arg('granularity') ?? 'session') as Granularity;
 const runs = Number(arg('runs') ?? 1);
 const perType = arg('per-type') ? Number(arg('per-type')) : undefined;
 const limit = arg('limit') ? Number(arg('limit')) : undefined;
+/** --ids a,b,c: only these questions. */
+const ids = arg('ids') ? new Set(arg('ids')!.split(',')) : undefined;
 
 await embed(loadConfig(), 'warmup');
 
@@ -37,7 +39,7 @@ await runRetrievalBenchmark({
   benchmark: `longmemeval-${variant}-${granularity}`,
   title: `LongMemEval ${variant.toUpperCase()} · ${granularity} level`,
   runs,
-  config: { dataset: `longmemeval_${variant}_cleaned.json`, granularity, perType: perType ?? null, questionLimit: limit ?? null },
+  config: { dataset: `longmemeval_${variant}_cleaned.json`, granularity, perType: perType ?? null, questionLimit: limit ?? null, questionIds: ids ? [...ids] : null },
   notes:
     'Retrieval only, not QA accuracy. Abstention questions (_abs) excluded, as in the official retrieval evaluation. ' +
     'Session level: evidence = answer_session_ids, one item per session, first 2,000 characters embedded. ' +
@@ -50,6 +52,7 @@ await runRetrievalBenchmark({
     let n = 0;
     excluded = 0;
     for await (const entry of loadLongMemEval(variant, { perType, limit })) {
+      if (ids && !ids.has(entry.question_id)) continue;
       const corpus = lmeCorpus(entry, granularity);
       if (!corpus) { excluded++; continue; }
       const r = await evaluateCorpus(corpus.items, [corpus.query], { label: entry.question_id });
