@@ -24,12 +24,13 @@ process.env.STORAGE_BACKEND = 'file';
 
 import Anthropic from '@anthropic-ai/sdk';
 import OpenAI from 'openai';
-import { embed, getEmbeddingModelName } from '../src/llm.js';
+import { embed, getEmbeddingModelName, getLlmModelName } from '../src/llm.js';
 import { loadConfig } from '../src/config.js';
 import { claudeCliComplete } from '../src/claude-cli.js';
 import { estimateTokens } from '../src/utils.js';
 import { listBeamChats, loadBeamChat, loadMab, mabCorpus, type BeamSize } from './lib/datasets.js';
 import { arg, evaluateCorpus, hardware, INGEST, type CorpusItem } from './lib/retrieval.js';
+import { EXTRACT, extractStats } from './lib/extract-cache.js';
 import { percentiles, writeBenchmarkResult } from './lib/results.js';
 
 const benchmark = arg('benchmark') ?? 'lme-s';
@@ -87,6 +88,13 @@ const ANSWER_SYSTEM =
   'If the question takes for granted something the conversations never mention (an event, an item, a place), say ' +
   'that it was never mentioned; do not answer "zero" or answer about something similar instead.\n' +
   'Finish with one line that starts "Answer:" and gives the answer.';
+
+/**
+ * --facts (with --extract): put the memories extracted from each retrieved conversation at the
+ * top of its block. A short dated list is easier to count and compare across ten conversations
+ * than the transcripts alone; the transcript stays for what the list leaves out.
+ */
+const withFacts = process.argv.includes('--facts');
 
 const startOfDay = (ms: number): number => { const d = new Date(ms); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
 
@@ -151,7 +159,7 @@ async function buildTasks(): Promise<Task[]> {
         seen.set(group, n + 1);
       }
       const items = e.haystack_sessions.map((s, i) => ({
-        source: e.haystack_session_ids[i], text: s.map(m => `${m.role}: ${m.content}`).join('\n'), createdAt: e.haystack_dates[i],
+        source: e.haystack_session_ids[i], text: s.map(m => `${m.role}: ${m.content}`).join('\n'), createdAt: e.haystack_dates[i], messages: s,
       }));
       const gold = String(e.answer);
       const t = e.question_type;
@@ -205,13 +213,14 @@ async function retrieve(tasks: Task[]): Promise<void> {
     })), { keepTexts: true });
     const retrieved = new Map(outcomes.map(o => [o.id, o.retrieved]));
     const texts = new Map(outcomes.map(o => [o.id, o.texts ?? []]));
+    const factsOf = new Map(outcomes.map(o => [o.id, o.facts ?? []]));
     const dateOf = new Map(history.map(i => [i.text, i.createdAt]));
     for (const t of group) {
       if (t.evidence) t.evidenceRetrieved = `${t.evidence.filter(id => retrieved.get(t.id)?.includes(id)).length}/${t.evidence.length}`;
       // Each retrieved item in its own dated block, oldest first. With only a date on a first
       // line, a model reading several long sessions couldn't tell which date a message had.
       const items = (texts.get(t.id) ?? [])
-        .map(x => ({ text: x, date: dateOf.get(x) ?? '' }))
+        .map((x, i) => ({ text: x, date: dateOf.get(x) ?? '', facts: withFacts ? factsOf.get(t.id)?.[i] ?? [] : [] }))
         .sort((a, b) => (Date.parse(a.date) || 0) - (Date.parse(b.date) || 0));
       // How long before the question each conversation was, worked out here: a model reading ten
       // dated sessions gets "four weeks ago" wrong more often by arithmetic than by memory.
@@ -222,7 +231,9 @@ async function retrieve(tasks: Task[]): Promise<void> {
         return days === 0 ? ', the current date' : `, ${days} day${days === 1 ? '' : 's'} before the current date${days >= 14 ? ` (${(days / 7).toFixed(1)} weeks)` : ''}`;
       };
       t.context = items
-        .map((x, i) => `=== Conversation ${i + 1} of ${items.length}${x.date ? `, dated ${x.date}${ago(x.date)}` : ''} ===\n${x.text}\n=== End of conversation ${i + 1} ===`)
+        .map((x, i) => `=== Conversation ${i + 1} of ${items.length}${x.date ? `, dated ${x.date}${ago(x.date)}` : ''} ===\n` +
+          (x.facts.length > 0 ? `Noted from this conversation:\n${x.facts.map(f => `- ${f}`).join('\n')}\n\nTranscript:\n` : '') +
+          `${x.text}\n=== End of conversation ${i + 1} ===`)
         .join('\n\n');
     }
   }
@@ -403,7 +414,7 @@ const path = writeBenchmarkResult({
   config: {
     mode, provider, answerModel, graderProvider, graderModel, extraGrader: extraGrader ? extraGrader[0] : null, answerEffort, graderEffort, runs, questionLimit: limit ?? null, perType: perType ?? null,
     questionIds: onlyIds?.length ?? null,
-    retrieval: mode === 'memory' ? { topK: 10, ingest: INGEST, embeddingModel: getEmbeddingModelName() } : null,
+    retrieval: mode === 'memory' ? { topK: 10, ingest: INGEST, embeddingModel: getEmbeddingModelName(), ...(EXTRACT ? { extract: { model: getLlmModelName(), ...extractStats }, factsInContext: withFacts } : {}) } : null,
     prompts: { answerSystem: ANSWER_SYSTEM, grader: Object.fromEntries(Object.entries(GRADER).map(([k, f]) => [k, f.toString()])) },
     hardware: hardware(),
   },

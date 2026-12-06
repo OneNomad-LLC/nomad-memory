@@ -63,6 +63,8 @@ export interface QueryOutcome {
   answerHit10?: number;
   /** Retrieved texts, best first, when asked for (QA needs them). */
   texts?: string[];
+  /** With `--extract`: the memories extracted from each of `texts`, in the same order. */
+  facts?: string[][];
 }
 
 export const TOP_K = 10;
@@ -205,7 +207,8 @@ export async function evaluateCorpus(
     const retrieved = dedupe(results.map(r => r.chunk.source));
     // What a reader gets: each result as a whole memory, through the product's own expansion
     // (`memory-search` with `wholeMemory`). One result per memory, so sources don't repeat.
-    const texts = opts.keepTexts ? (await expandToWholeMemories(storage, results)).map(r => r.chunk.content) : [];
+    const expanded = opts.keepTexts ? await expandToWholeMemories(storage, results) : [];
+    const texts = expanded.map(r => r.chunk.content);
     const outcome: QueryOutcome = {
       id: q.id, type: q.type, retrieved: retrieved.slice(0, TOP_K), readMs,
       contextTokens: results.reduce((n, r) => n + estimateTokens(r.chunk.content), 0),
@@ -223,6 +226,7 @@ export async function evaluateCorpus(
       outcome.answerHit10 = answerHit(sourceTexts, q.answers, 10);
     }
     if (opts.keepTexts) outcome.texts = texts;
+    if (opts.keepTexts && EXTRACT) outcome.facts = expanded.map(r => facts.get(r.chunk.source) ?? []);
     outcomes.push(outcome);
   }
 
