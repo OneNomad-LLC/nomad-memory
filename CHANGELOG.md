@@ -19,6 +19,12 @@ The plan, with what was left out and why, is `docs/plans/production-memory-lesso
   was, and keeps each answer and the billed tokens in the result file. The
   README and `BENCHMARKS.md` set it beside what other systems publish; all retrieval
   benchmarks were re-run the same day.
+- **LLM extraction in the benchmarks.** `bench:longmemeval` and `bench:qa` take `--extract`,
+  which runs the product's extractor over every session (gpt-4o-mini unless
+  `NOMAD_MEMORY_LLM_MODEL` names another model), caches the result, and stores each extracted
+  memory as a piece of its session. `bench:qa -- --facts` shows the reader those memories above
+  each transcript, and `bench:longmemeval` takes `--ids`. On 40 LongMemEval S questions,
+  extraction put every needed session in the top 10 for 31, against 27 without.
 - **`memory-search` can return the whole memory.** A long memory is stored as pieces and
   search returns the piece that matched. With `wholeMemory: true` it returns the memory the
   piece came from, with the piece as `matchedPiece`.
@@ -68,6 +74,9 @@ The plan, with what was left out and why, is `docs/plans/production-memory-lesso
   99.2% recall_any and 84.0% / 93.6% recall_all on S at session level.
 
 ### Changed
+- **The benchmark reader commits to one answer.** `bench:qa`'s answering prompt asks for the
+  most likely reading, given plainly, instead of ranges, "at least" or a request for details,
+  and still says when something was never mentioned.
 - **A relative date in a query points at a day.** "10 days ago", "four weeks ago" and "last
   Tuesday" resolve to a day with a few days of slack; weeks and months used to widen to the
   whole calendar month. A memory from that day gets a small boost, and no longer gets one for

@@ -82,6 +82,13 @@ Against the runs of 2026-11-20, before BM25 keyword search: LongMemEval S whole 
 BEAM 100K 19.7%, BEAM 1M 16.4%, and RULER QA 82.5% in the top 10. Two went the other way by
 one question each: LongMemEval M was 79.2% and BEAM 500K 17.7%.
 
+LLM extraction at storage time (`--extract`) finds sessions the embeddings and keywords miss,
+mostly facts said in passing inside a session about something else ("by the way, I just got
+a smoker today"). On 40 LongMemEval S questions, the 13 whose evidence was missing from the
+top 10 and 27 others, every needed session was in the top 10 for 31 with gpt-4o-mini
+extracting and 32 with gemini-2.5-flash-lite, against 27 without; none of the 27 was lost.
+All 470 questions with extraction haven't run yet.
+
 Not run: LongMemEval M and BEAM 500K and 1M stored as pieces, the rest of LongMemEval M
 (380 questions), and BEAM 10M.
 
@@ -91,6 +98,7 @@ Not run: LongMemEval M and BEAM 500K and 1M stored as pieces, the rest of LongMe
 npm run bench:longmemeval                                        # S, session level
 npm run bench:longmemeval -- --granularity turn                  # S, turn level
 npm run bench:longmemeval -- --variant m --per-type 20           # M, first 20 of each type
+npm run bench:longmemeval -- --ingest chunked --extract          # S, with LLM extraction (needs a key)
 npm run bench:beam -- --size 100K --runs 3
 npm run bench:mab -- --split Conflict_Resolution --runs 3
 npm run bench:mab -- --split Accurate_Retrieval
@@ -114,6 +122,13 @@ are single messages.
 run's time and doesn't change when only the search code does, so with the cache on, comparing
 two versions takes minutes. The cache skips the embedding step, so write latency isn't
 measured; leave it off for a run whose latency you mean to publish.
+
+`--extract` (LongMemEval) also runs the product's LLM extractor, the one `memory-extract`
+uses, over every session, and stores what it returns as pieces of that session, so a match on
+an extracted memory returns the whole session. The model is `NOMAD_MEMORY_LLM_MODEL`, or
+gpt-4o-mini, the model memory-system papers build memories with, when that isn't set. Results
+are cached under `benchmarks/data/extract-cache`, so each session is paid for once. `--ids
+a,b,c` runs only those LongMemEval questions.
 
 Run one benchmark at a time. Each loads the embedding model and a dataset, and two at once
 are no faster on one CPU.
@@ -225,7 +240,9 @@ To answer with any model on OpenRouter, pass `--provider openrouter --answer-mod
 `--answer-effort` is sent only when given; without it a reasoning model runs at its default.
 The published run uses `--answer-effort high`.
 The result file records the tokens OpenRouter billed. `--ids a,b,c` runs only those
-LongMemEval questions.
+LongMemEval questions. `--extract` stores extracted memories as described under
+[Running](#running), and `--facts` puts the memories extracted from each retrieved session at
+the top of its block, above the transcript.
 
 To grade with the judge LongMemEval's own script uses, pass `--grader-provider openrouter
 --grader-model openai/gpt-4o-2024-08-06` with `OPENROUTER_API_KEY` set. The call uses the
@@ -311,6 +328,32 @@ Each time the judges split, gpt-4o passed the answer and Sonnet failed it, so a 
 score runs a few points above what a stricter judge gives. With the same 70 questions and the
 same prompt, gpt-4o answering scored 71.4%: the model answering moves the score more than
 anything else.
+
+### Tried since the full run
+
+Each change was tried on a small set first, at high effort, to see whether it moves the score
+before paying for all 500.
+
+The first lesson is about the test, not the change. A set made of the questions the last run
+missed flatters any change: rerunning the 461 run's settings unchanged, on its 39 misses and
+39 of its correct answers, fixed 12 of the misses and broke 1. A change has to beat that
+control, or fix questions every run gets wrong.
+
+| Change | Tested on | Result |
+|---|---|---|
+| Extraction for retrieval (`--extract`) | 40 questions, retrieval only | 31 of 40 with every needed session in the top 10, against 27 |
+| Extracted memories shown to the reader (`--facts`) | the 78 above, against the control | 13 misses fixed and 1 broken, against 12 and 1 |
+| Commit to one answer instead of hedging | the 22 questions every run got wrong | 1 fixed, or 2 with `--facts` |
+
+The commit rule came from misses that held the likely answer but hedged it ("at least 2,
+could be 3", "10 or 11, most likely 11", "tell me your birthdate"), which the judge marks
+wrong. It is now in the answering prompt; the published run's prompt is the one in its result
+file. Most of the 22 questions no change fixed are counts across look-alike sessions, and a
+few have gold answers the sessions don't support.
+
+All three together over the 500 questions haven't run yet. A single run moves by several
+questions between reruns, about as much as these changes are worth, so it should run more
+than once.
 
 What hasn't run:
 
