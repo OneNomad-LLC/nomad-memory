@@ -18,8 +18,9 @@ import { tmpdir, cpus, totalmem, platform, release } from 'node:os';
 import { randomUUID } from 'node:crypto';
 import { Storage, type StoredChunk } from '../../src/storage.js';
 import { loadConfig } from '../../src/config.js';
-import { getEmbeddingModelName } from '../../src/llm.js';
+import { getEmbeddingModelName, getLlmModelName } from '../../src/llm.js';
 import { cachedEmbed, embedCacheDir } from './embed-cache.js';
+import { EXTRACT, cachedExtract, extractStats } from './extract-cache.js';
 import { buildContextPrefix, estimateTokens } from '../../src/utils.js';
 import { search, expandToWholeMemories } from '../../src/search.js';
 import { chunkContent } from '../../src/chunker.js';
@@ -31,6 +32,8 @@ export interface CorpusItem {
   text: string;
   /** When the item happened; feeds the contextual prefix and the temporal stages. */
   createdAt?: string;
+  /** The conversation the text came from, for `--extract`. */
+  messages?: Array<{ role: string; content: string }>;
 }
 
 export interface RetrievalQuery {
@@ -137,6 +140,17 @@ export async function evaluateCorpus(
     pendingEmbedMs = [];
   };
 
+  // Extraction first, 16 conversations at a time: one at a time, a LongMemEval S question's
+  // 50 sessions would take minutes.
+  const facts = new Map<string, string[]>();
+  if (EXTRACT) {
+    const todo = items.filter(i => i.messages && i.text.trim().length > 0);
+    let next = 0;
+    await Promise.all(Array.from({ length: Math.min(16, todo.length) }, async () => {
+      while (next < todo.length) { const i = todo[next++]; facts.set(i.source, await cachedExtract(config, i.messages!)); }
+    }));
+  }
+
   for (const item of items) {
     if (item.text.trim().length === 0) continue;
     textBySource.set(item.source, item.text);
@@ -149,14 +163,20 @@ export async function evaluateCorpus(
       relatedMemories: [], recallOutcomes: [],
     };
     const split = INGEST === 'chunked' ? chunkContent(item.text) : { chunks: [item.text], needsSplit: false };
-    if (split.needsSplit) {
+    const extracted = facts.get(item.source) ?? [];
+    if (split.needsSplit || extracted.length > 0) {
       // What memory-ingest does with long content: the whole text as a parent without a
-      // vector, and each piece as a child with one.
+      // vector, and each piece as a child with one. Extracted memories join the pieces, so a
+      // match on one returns the conversation it came from.
       const parentId = randomUUID();
       pending.push({ ...base, id: parentId, content: item.text, consolidationLevel: -1 });
       for (const piece of split.chunks) {
         const embedding = await cachedEmbed(config, piece, prefix);
         pending.push({ ...base, id: randomUUID(), content: piece, parentChunkId: parentId, embedding: embedding.length > 0 ? embedding : undefined });
+      }
+      for (const fact of extracted) {
+        const embedding = await cachedEmbed(config, fact, prefix);
+        pending.push({ ...base, id: randomUUID(), content: fact, origin: 'extracted', parentChunkId: parentId, embedding: embedding.length > 0 ? embedding : undefined });
       }
     } else {
       const embedding = await cachedEmbed(config, item.text.slice(0, EMBED_CHARS), prefix);
@@ -328,7 +348,7 @@ export async function runRetrievalBenchmark(spec: {
   const path = writeBenchmarkResult({
     benchmark: spec.benchmark,
     durationMs: Math.round(performance.now() - started),
-    config: { ...spec.config, embeddingModel: getEmbeddingModelName(), topK: TOP_K, embedChars: EMBED_CHARS, runs: spec.runs, hardware: hardware(), embedCache: Boolean(embedCacheDir()), ingest: INGEST },
+    config: { ...spec.config, embeddingModel: getEmbeddingModelName(), topK: TOP_K, embedChars: EMBED_CHARS, runs: spec.runs, hardware: hardware(), embedCache: Boolean(embedCacheDir()), ingest: INGEST, ...(EXTRACT ? { extract: { model: getLlmModelName(), ...extractStats } } : {}) },
     results: { ...acrossRuns(runs), ...spec.extra?.(), runs },
     perCategory: byType,
     perQuestion: first.map(o => ({

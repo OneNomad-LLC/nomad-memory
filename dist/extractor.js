@@ -155,7 +155,7 @@ export async function extractFromConversation(config, storage, messages, convers
     return chunks;
 }
 // ── LLM-powered extraction ──────────────────────────────────────────
-async function llmExtract(config, messages) {
+export async function llmExtract(config, messages) {
     const condensed = messages
         .map((m, i) => `[${i + 1}] ${m.role}: ${m.content.slice(0, 500)}`)
         .join('\n\n');

@@ -122,7 +122,7 @@ export function lmeCorpus(e: LmeEntry, granularity: Granularity): { items: Corpu
     const sid = e.haystack_session_ids[si];
     const createdAt = e.haystack_dates[si] ?? '';
     if (granularity === 'session') {
-      items.push({ source: sid, text: session.map(m => `${m.role}: ${m.content}`).join('\n'), createdAt });
+      items.push({ source: sid, text: session.map(m => `${m.role}: ${m.content}`).join('\n'), createdAt, messages: session });
     } else {
       session.forEach((m, ti) => {
         const source = `${sid}#${ti}`;
